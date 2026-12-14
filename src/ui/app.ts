@@ -5,7 +5,7 @@
 
 import { el, clear } from './dom';
 import { button } from './controls';
-import { buildTabs } from './tabs';
+import { buildTabs, selectTab } from './tabs';
 import { noticeArea, showNotice } from './notices';
 import { renderHome } from './home';
 import { renderDictionary } from './dictionary-tab';
@@ -29,6 +29,9 @@ const PHASE_WORDS: Record<string, string> = {
 
 // CHOICE: the tab names, in their set order. Tidy was added between Dictionary and Settings on 2026-12-14.
 const TAB_NAMES = ['Home', 'Dictionary', 'Tidy', 'Settings'];
+
+/** The previous `ev-open-settings` listener, dropped if the window is started again. */
+let offOpenSettings: (() => void) | null = null;
 
 /**
  * Starts the main window: the first run when it has not been done, otherwise the header, the notices and the four tabs.
@@ -89,6 +92,19 @@ export async function startApp(root: HTMLElement): Promise<void> {
     if (openTab === 'Tidy') updateTidySettings(current);
     else showTab(panel, openTab, current);
   });
+
+  // A link elsewhere in the window (Home's Change link) asks for Settings, opened at the named section.
+  if (offOpenSettings) offOpenSettings();
+  const openSettings = (e: Event): void => {
+    const section = (e as CustomEvent<string>).detail;
+    openTab = 'Settings';
+    selectTab(tabs, 'Settings');
+    clear(panel);
+    disposeTidy();
+    renderSettings(panel, current, typeof section === 'string' && section.length > 0 ? section : null);
+  };
+  window.addEventListener('ev-open-settings', openSettings);
+  offOpenSettings = () => window.removeEventListener('ev-open-settings', openSettings);
 
   showTab(panel, openTab, current);
 }
