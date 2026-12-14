@@ -1,0 +1,18 @@
+{
+  "mcp": "allowed",
+  "mcp_http": "off",
+  "mcp_dictionary_add": "off",
+  "mcp_tidy_edit": "off",
+  "max_retention": 4320,
+  "default_retention": 1440,
+  "auto_paste": "allowed",
+  "learn_from_other_apps": "allowed",
+  "learning": "allowed",
+  "model_download": "allowed",
+  "models_allowed": [
+    "whisper-large-v3-turbo"
+  ],
+  "cleanup_model": "allowed",
+  "model_folder": "/opt/echo-voice/models",
+  "dictionary_file": "/etc/echo-voice/words.txt"
+}

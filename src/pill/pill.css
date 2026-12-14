@@ -1,0 +1,41 @@
+/* src/pill/pill.css: the recording pill (2026-12-14, maintainer). */
+/* The window is transparent; the page must be too, or a square shows behind the rounded pill. */
+html, body { background: transparent !important; margin: 0; padding: 0; overflow: hidden; height: 100%; }
+#pill { height: 100%; display: flex; align-items: center; justify-content: center; }
+.ev-pill {
+  box-sizing: border-box; display: flex; align-items: center; gap: 12px;
+  height: 40px; padding: 0 6px 0 16px; border-radius: 20px;
+  background: #07090d; /* midnight black */
+  border: 1px solid #1e2534; color: #eef2f8;
+  font: 500 13px/1 Inter, -apple-system, system-ui, sans-serif;
+  min-height: 0; -webkit-user-select: none; user-select: none; cursor: default;
+}
+/* The recording point (maintainer, 2026-12-14): a gold
+   disc with a small silver centre in a warm glow. */
+.ev-pill .ev-point {
+  flex: none; width: 12px; height: 12px; border-radius: 50%;
+  background: radial-gradient(circle, #d7dde3 0 2.6px, #f5a623 3.1px);
+  box-shadow: 0 0 8px 1px rgba(245, 166, 35, 0.75);
+  animation: ev-point-glow 1.6s ease-in-out infinite;
+}
+@keyframes ev-point-glow { 50% { box-shadow: 0 0 3px 0 rgba(240, 138, 36, 0.45); opacity: 0.85; } }
+.ev-wave {
+  flex: none; display: flex; align-items: center; gap: 3px; height: 24px; width: 65px; /* maintainer, 2026-12-14: half as wide */
+  /* A thin solid centre line: what silence looks like (maintainer: no dot styles). */
+  background: linear-gradient(#5a6577, #5a6577) center / 100% 1.5px no-repeat;
+}
+.ev-wave[hidden] { display: none; }
+.ev-wave-bar {
+  flex: 1 1 0; height: 100%; border-radius: 2px; background: #c0c8d4;
+  transform: scaleY(0); transform-origin: center; transition: transform 90ms linear;
+}
+.ev-pill-note { flex: none; width: 130px; /* a note needs the room; the pill widens for it */ font-size: 12px; color: #d0d7e2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev-pill-note[hidden] { display: none; }
+.ev-pill-cancel {
+  flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 14px;
+  background: transparent; color: #9aa7b8; font: 400 20px/28px -apple-system, system-ui, sans-serif;
+  cursor: pointer;
+}
+.ev-pill-cancel:hover { background: #1e2534; color: #eef2f8; }
+.ev-pill-cancel:focus-visible { outline: 2px solid #f5a623; outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .ev-wave-bar { transition: none; } .ev-pill .ev-point { animation: none; } }

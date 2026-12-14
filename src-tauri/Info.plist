@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- src-tauri/Info.plist -->
+<!-- Property list for Echo Voice on macOS. Tauri merges these keys into the app's own Info.plist at build time. -->
+<plist version="1.0">
+<dict>
+	<!-- The text the system shows when it asks for microphone access (first run, section 10.4). -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Echo Voice listens only while you hold or tap your hotkey, and turns your speech into text on this computer.</string>
+	<!-- LSUIElement stays false: the Dock behaviour comes from the activation policy set in app/startup.rs and app/windows.rs (Regular when the window is shown, Accessory when hidden), so the Dock icon can come back. -->
+	<key>LSUIElement</key>
+	<false/>
+	<!-- 2026-12-14: no App Nap, so a hotkey pressed after an idle spell is not missed (app/app_nap.rs also holds an activity). -->
+	<key>LSAppNapIsDisabled</key>
+	<true/>
+</dict>
+</plist>

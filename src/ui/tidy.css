@@ -1,0 +1,71 @@
+/* src/ui/tidy.css */
+/* The Tidy tab: the Try it box, the rules table and its inline editor. The table itself uses model-table.css (mt-*).
+   Colours come from the variables in styles.css; the pine greens are this tab's accents (2026-12-14). */
+
+.td-root {
+  --td-pine: #2e7d4f;
+  --td-pine-hot: #3a9a5b;
+  --td-link: #6fcf8a;
+}
+@media (prefers-color-scheme: light) {
+  .td-root { --td-link: #2c7a50; }
+}
+.td-root input[type="checkbox"] { accent-color: var(--td-pine-hot); width: 16px; height: 16px; margin: 0; cursor: pointer; }
+.td-root .ev-toggle input, .td-root input.ev-toggle { accent-color: var(--td-pine-hot); }
+.td-root .ev-button-primary { background: var(--td-pine); border-color: var(--td-pine); color: #fff; }
+.td-root .ev-button-primary:hover:not(:disabled) { background: var(--td-pine-hot); border-color: var(--td-pine-hot); color: #fff; }
+
+/* Try it */
+.td-try { display: grid; gap: 8px; }
+.td-try .ev-textarea { min-height: 72px; }
+.td-result {
+  min-height: 72px; padding: 6px 10px; border: 1px solid var(--ev-border); border-radius: 6px;
+  background: color-mix(in srgb, var(--ev-base) 86%, #000); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.td-result:empty::before { content: attr(data-empty); color: var(--ev-muted); }
+.td-result.td-kept { border-color: var(--ev-warn); }
+.td-fired { margin: 0; color: var(--ev-muted); font-size: 13px; }
+.td-fired.td-kept { color: var(--ev-warn); }
+
+/* Toolbar over the table */
+.td-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 4px 0 8px; }
+.td-bar .ev-help { margin: 0 auto 0 0; }
+.td-message { margin: 0 0 8px; }
+.td-message:empty { display: none; }
+.td-message.ev-notice { margin: 0 0 8px; }
+
+/* The table: wider than the window is allowed, it scrolls sideways inside its panel. */
+.td-wrap .mt-table { min-width: 980px; }
+.td-table td { vertical-align: middle; }
+.td-table .td-on { width: 44px; }
+.td-table .td-order { white-space: nowrap; width: 76px; }
+.td-table .td-text { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--ev-mono); font-size: 12px; }
+.td-table .td-note { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ev-muted); font-size: 12px; }
+.td-table .td-muted { color: var(--ev-muted); }
+.td-table .td-actions { white-space: nowrap; width: 150px; }
+.td-table .td-actions > * { margin-right: 6px; }
+.td-table tr.td-off > td:not(.td-on):not(.td-actions) { opacity: 0.55; }
+.td-table .mt-row.mt-open > :first-child { box-shadow: inset 3px 0 0 var(--td-pine-hot); }
+.td-table .td-badge { color: var(--td-link); font-size: 12px; }
+.td-small { padding: 3px 10px; font-size: 12px; }
+.td-step { all: unset; box-sizing: border-box; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--ev-border); border-radius: 6px; cursor: pointer; font-size: 11px; color: var(--ev-text); margin-right: 4px; }
+.td-step:hover:not(:disabled) { border-color: var(--ev-muted); }
+.td-step:focus-visible { outline: 2px solid var(--ev-hot); outline-offset: 2px; }
+.td-step:disabled { opacity: 0.35; cursor: not-allowed; }
+.td-new { animation: td-new 1.6s ease-out 1; }
+@keyframes td-new { from { background: color-mix(in srgb, var(--td-pine-hot) 30%, transparent); } to { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .td-new { animation: none; } }
+
+/* The inline editor: under its row, or above the table for a new rule. */
+.td-editor-row > td { padding: 0 12px 14px; border-bottom: 1px solid var(--ev-border); background: color-mix(in srgb, var(--ev-text) 4%, transparent); box-shadow: inset 3px 0 0 var(--td-pine-hot); }
+.td-editor { display: grid; gap: 8px; padding-top: 8px; width: min(820px, calc(100vw - 96px)); position: sticky; left: 0; }
+.td-editor-new { width: auto; position: static; padding: 12px; margin-bottom: 8px; background: var(--ev-raise); border: 1px solid var(--ev-border); border-radius: 8px; }
+.td-field { display: grid; gap: 4px; }
+.td-field > .ev-label { font-size: 13px; }
+.td-checks { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.td-checks label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.td-buttons { display: flex; gap: 8px; }
+.td-error { margin: 0; color: var(--ev-text); border-left: 4px solid var(--ev-red); padding: 4px 0 4px 8px; }
+.td-error:empty, .td-stale:empty { display: none; }
+.td-stale { margin: 0; color: var(--ev-warn); font-size: 13px; }

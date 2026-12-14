@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CHECK: The ADML namespace and presentation element forms follow the Windows Group Policy schema. -->
+<!-- CHOICE: String and presentation identifiers use the policy key names so they match the ADMX references directly. -->
+<policyDefinitionResources xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" revision="1.0" schemaVersion="1.0" xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+  <displayName>Echo Voice</displayName>
+  <description>Echo Voice organisation policy</description>
+  <resources>
+    <stringTable>
+      <string id="EchoVoice">Echo Voice</string>
+      <string id="SUPPORTED_Windows10_22H2">Windows 10 22H2 and later</string>
+
+      <string id="mcp">MCP</string>
+      <string id="mcp_explain">off locks MCP off: no socket, no HTTP, the bridge refuses. When this is not set, the person chooses.</string>
+      <string id="mcp_http">MCP HTTP address</string>
+      <string id="mcp_http_explain">off keeps the HTTP address off; stdio may still be allowed. When this is not set, the person chooses.</string>
+      <string id="mcp_dictionary_add">Let MCP add dictionary words</string>
+      <string id="mcp_dictionary_add_explain">off removes dictionary_add. When this is not set, the person chooses.</string>
+      <string id="mcp_tidy_edit">Let MCP change tidy rules</string>
+      <string id="mcp_tidy_edit_explain">off removes the tools that add, change, move and remove tidy rules; the tools that read them stay. When this is not set, the person chooses.</string>
+      <string id="max_retention">Maximum transcript retention</string>
+      <string id="max_retention_explain">Caps the retention list. Cannot raise the 30-day limit. When this is not set, the person chooses.</string>
+      <string id="default_retention">Default transcript retention</string>
+      <string id="default_retention_explain">The retention a new user starts with, within the cap. When this is not set, the person chooses.</string>
+      <string id="auto_paste">Auto-paste</string>
+      <string id="auto_paste_explain">off sends every transcript to the paste toast. When this is not set, the person chooses.</string>
+      <string id="learn_from_other_apps">Learn from corrections in other apps</string>
+      <string id="learn_from_other_apps_explain">off turns off the watch window. When this is not set, the person chooses.</string>
+      <string id="learning">Dictionary learning</string>
+      <string id="learning_explain">off turns off learning altogether; typed dictionary words still work. When this is not set, the person chooses.</string>
+      <string id="model_download">Model downloads</string>
+      <string id="model_download_explain">off hides Download; Import and the model folder still work. When this is not set, the person chooses.</string>
+      <string id="models_allowed">Allowed speech models</string>
+      <string id="models_allowed_explain">Only these may be used or installed. Whisper Large is always allowed unless the list leaves it out and another allowed model is installed. When this is not set, the person chooses.</string>
+      <string id="cleanup_model">Tidy rules</string>
+      <string id="cleanup_model_explain">off turns tidy rules off and locks them off. When this is not set, the person chooses.</string>
+      <string id="model_folder">Pre-installed model folder</string>
+      <string id="model_folder_explain">Where pre-installed models are found. When this is not set, the person chooses.</string>
+      <string id="dictionary_file">Organisation word list file</string>
+      <string id="dictionary_file_explain">An organisation word list, read only, added to every user's dictionary (product names, client names, place names). Shown as organisation entries; the person cannot delete them. When this is not set, the person chooses.</string>
+
+      <string id="off">Off</string>
+      <string id="allowed">Allowed</string>
+    </stringTable>
+    <presentationTable>
+      <presentation id="mcp">
+        <dropdownList refId="mcp" defaultItem="0">MCP</dropdownList>
+      </presentation>
+      <presentation id="mcp_http">
+        <dropdownList refId="mcp_http" defaultItem="0">MCP HTTP address</dropdownList>
+      </presentation>
+      <presentation id="mcp_dictionary_add">
+        <dropdownList refId="mcp_dictionary_add" defaultItem="0">Let MCP add dictionary words</dropdownList>
+      </presentation>
+      <presentation id="mcp_tidy_edit">
+        <dropdownList refId="mcp_tidy_edit" defaultItem="0">Let MCP change tidy rules</dropdownList>
+      </presentation>
+      <presentation id="max_retention">
+        <decimalTextBox refId="max_retention" defaultValue="43200">Maximum retention in minutes (1 to 43,200)</decimalTextBox>
+      </presentation>
+      <presentation id="default_retention">
+        <decimalTextBox refId="default_retention" defaultValue="4320">Default retention in minutes</decimalTextBox>
+      </presentation>
+      <presentation id="auto_paste">
+        <dropdownList refId="auto_paste" defaultItem="0">Auto-paste</dropdownList>
+      </presentation>
+      <presentation id="learn_from_other_apps">
+        <dropdownList refId="learn_from_other_apps" defaultItem="0">Learn from corrections in other apps</dropdownList>
+      </presentation>
+      <presentation id="learning">
+        <dropdownList refId="learning" defaultItem="0">Dictionary learning</dropdownList>
+      </presentation>
+      <presentation id="model_download">
+        <dropdownList refId="model_download" defaultItem="0">Model downloads</dropdownList>
+      </presentation>
+      <presentation id="models_allowed">
+        <listBox refId="models_allowed">Allowed model ids, one per line</listBox>
+      </presentation>
+      <presentation id="cleanup_model">
+        <dropdownList refId="cleanup_model" defaultItem="0">Tidy rules</dropdownList>
+      </presentation>
+      <presentation id="model_folder">
+        <textBox refId="model_folder">
+          <label>Folder containing pre-installed models</label>
+        </textBox>
+      </presentation>
+      <presentation id="dictionary_file">
+        <textBox refId="dictionary_file">
+          <label>Path to the organisation word list</label>
+        </textBox>
+      </presentation>
+    </presentationTable>
+  </resources>
+</policyDefinitionResources>

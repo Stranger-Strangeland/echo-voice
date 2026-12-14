@@ -1,0 +1,76 @@
+/* src/ui/model-table.css */
+/* The model table of Settings > Model. Colours come from the variables in styles.css, so the light set works too. */
+
+/* The panel sits a little darker than the page, with no outline. It scrolls sideways in a narrow window. */
+.mt-wrap {
+  overflow-x: auto;
+  margin: 8px 0 16px;
+  background: var(--ev-navy); /* fallback for a web view without color-mix */
+  background: color-mix(in srgb, var(--ev-base) 86%, #000);
+  border-radius: 8px;
+}
+.mt-wrap:focus-visible { outline: 2px solid var(--ev-hot); outline-offset: 2px; }
+
+.mt-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px; }
+.mt-caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* read by a screen reader, not drawn */
+
+.mt-table th, .mt-table td { padding: 8px 10px; text-align: left; vertical-align: top; }
+.mt-table thead th { padding: 0; color: var(--ev-muted); font-size: 12px; font-weight: 600; vertical-align: bottom; border-bottom: 1px solid var(--ev-border); }
+.mt-table thead th:not(:has(.mt-sort)) { padding: 8px 10px; }
+.mt-table tbody th { font-weight: 400; }
+
+/* Numbers: tabular and on the right. */
+.mt-num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mt-table thead th.mt-num .mt-sort { justify-content: flex-end; }
+
+/* Each heading is a button that sorts. */
+.mt-sort {
+  all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 4px;
+  width: 100%; min-height: 34px; padding: 8px 10px; cursor: pointer; color: inherit; font: inherit;
+}
+.mt-sort:hover { color: var(--ev-text); }
+.mt-sort:focus-visible { outline: 2px solid var(--ev-hot); outline-offset: -3px; }
+.mt-arrow { display: inline-block; width: 1em; text-align: center; opacity: 0.55; }
+.mt-table th[aria-sort="ascending"] .mt-arrow,
+.mt-table th[aria-sort="descending"] .mt-arrow { opacity: 1; color: var(--ev-hot); }
+.mt-table th[aria-sort="ascending"], .mt-table th[aria-sort="descending"] { color: var(--ev-text); }
+
+/* Rows: thin dividers, a pointer, and a bar on the left while open. */
+.mt-row { cursor: pointer; }
+.mt-row > * { border-bottom: 1px solid var(--ev-border); }
+.mt-row:hover > * { background: color-mix(in srgb, var(--ev-text) 5%, transparent); }
+.mt-row.mt-open > * { border-bottom-color: transparent; background: color-mix(in srgb, var(--ev-text) 4%, transparent); }
+.mt-row.mt-open > :first-child { box-shadow: inset 3px 0 0 var(--ev-accent); }
+
+.mt-title strong { font-weight: 600; }
+.mt-tag { color: var(--ev-muted); font-size: 12px; }
+.mt-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 2px; }
+.mt-status { color: var(--ev-muted); font-size: 12px; }
+.mt-status-use { color: var(--ev-pass); font-weight: 600; }
+
+/* The "+ Details" button turns to "-" while its row is open. */
+.mt-more {
+  all: unset; cursor: pointer; display: inline-flex; align-items: center; min-height: 24px;
+  color: var(--ev-text); font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.mt-more::before { content: "+"; display: inline-block; width: 1em; font-weight: 700; }
+.mt-more[aria-expanded="true"]::before { content: "\2212"; }
+.mt-more:hover { text-decoration: underline; }
+.mt-more:focus-visible { outline: 2px solid var(--ev-hot); outline-offset: 2px; }
+
+/* The details row: full width, under its row, with the same bar on the left. */
+.mt-detail[hidden] { display: none; }
+.mt-detail > td { padding: 0 12px 14px; border-bottom: 1px solid var(--ev-border); background: color-mix(in srgb, var(--ev-text) 4%, transparent); box-shadow: inset 3px 0 0 var(--ev-accent); }
+.mt-details { display: grid; gap: 2px; padding: 4px 0 0 6px; cursor: auto; }
+.mt-line { display: grid; grid-template-columns: 11em 1fr; gap: 4px 12px; align-items: baseline; padding: 3px 0; }
+.mt-line > .ev-label { color: var(--ev-muted); font-weight: 500; }
+.mt-line.ev-fit-easy, .mt-line.ev-fit-close, .mt-line.ev-fit-too-big { padding-left: 8px; }
+.mt-line > .ev-help { grid-column: 2; margin: 0; }
+.mt-line > .ev-progress { grid-column: 1 / -1; }
+.mt-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; }
+.mt-details .ev-row { padding: 3px 0; justify-content: flex-start; }
+
+@media (max-width: 520px) {
+  .mt-line { grid-template-columns: 1fr; }
+  .mt-line > .ev-help { grid-column: 1; }
+}

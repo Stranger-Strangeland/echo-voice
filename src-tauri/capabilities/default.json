@@ -1,0 +1,11 @@
+{
+  "identifier": "default",
+  "windows": ["main", "pill", "toast"],
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "core:window:default",
+    "core:window:allow-set-size",
+    "core:window:allow-hide"
+  ]
+}

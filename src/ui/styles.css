@@ -1,0 +1,165 @@
+/* src/ui/styles.css */
+/* Fonts: Inter as one variable font (weights 100 to 900, Latin), in src/assets/. Nothing is loaded from the web. */
+@font-face { font-family: 'Inter'; font-weight: 100 900; font-style: normal; font-display: swap; src: url('../assets/Inter-Variable.woff2') format('woff2-variations'), url('../assets/Inter-Variable.woff2') format('woff2'); }
+
+/* Dark theme: the default. 2026-12-14 (maintainer): the accent moves from red to pine, and the
+   midnight blue backgrounds to a deeper midnight black. Red (--ev-red) is kept only for danger and
+   problems: Delete, problem notices, refusals. --ev-hot is now the light pine of focus rings and hovers. */
+:root {
+  --ev-base: #07090d; --ev-navy: #0d1016; --ev-raise: #141922; --ev-border: #252d3a;
+  --ev-text: #eef2f8; --ev-muted: #9aa7b8; --ev-red: #a7303c; --ev-hot: #6fcf8a;
+  --ev-accent: #2e7d4f; --ev-on-accent: #ffffff;
+  --ev-glow: #f5a623; --ev-pass: #3f9d6b; --ev-warn: #d9a441;
+  /* CHOICE: two extra variables for text on the red and hot buttons, the same in both themes (contrast about 6.7 and 4.7). */
+  --ev-on-red: #ffffff; --ev-on-hot: #07090d;
+  --ev-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; /* CHOICE: monospace stack */
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --ev-base: #f6f7f9; --ev-navy: #eef1f5; --ev-raise: #ffffff; --ev-border: #c9d0da;
+    --ev-text: #11151d; --ev-muted: #384250; --ev-red: #a7303c; --ev-hot: #3a9a5b;
+    --ev-accent: #2e7d4f; --ev-on-accent: #ffffff;
+    --ev-glow: #b8730a; --ev-pass: #2c7a50; --ev-warn: #9a6b12;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--ev-base); color: var(--ev-text);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px; line-height: 1.45; font-weight: 400; /* CHOICE: 14 px body */
+  font-variant-numeric: tabular-nums;
+}
+h2 { font-size: 15px; font-weight: 500; margin: 0 0 8px; }
+a { color: var(--ev-text); text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--ev-hot); outline-offset: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:disabled { cursor: not-allowed; opacity: 0.6; }
+
+/* Window frame */
+.ev-app { display: flex; flex-direction: column; min-height: 100%; max-width: 860px; margin: 0 auto; } /* 2026-12-13 (maintainer): wider, so model cards sit side by side (was 440 px) */
+.ev-header { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--ev-navy); border-bottom: 1px solid var(--ev-border); }
+.ev-wordmark { font-weight: 300; letter-spacing: 0.24em; text-transform: uppercase; font-size: 15px; margin-right: auto; }
+.ev-tabs { display: flex; gap: 4px; padding: 8px 16px 0; border-bottom: 1px solid var(--ev-border); }
+.ev-tab { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 14px; cursor: pointer; color: var(--ev-muted); font-weight: 500; }
+.ev-tab:hover { color: var(--ev-text); }
+.ev-tab[aria-selected="true"] { color: var(--ev-text); border-bottom-color: var(--ev-accent); }
+.ev-panel { flex: 1; padding: 16px; overflow-y: auto; }
+.ev-section { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--ev-border); }
+.ev-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; flex-wrap: wrap; }
+.ev-label { font-weight: 500; }
+.ev-help { color: var(--ev-muted); font-size: 13px; margin: 4px 0; }
+.ev-foot { color: var(--ev-muted); font-size: 13px; padding: 12px 16px; border-top: 1px solid var(--ev-border); }
+
+/* Buttons */
+.ev-button { background: var(--ev-raise); color: var(--ev-text); border: 1px solid var(--ev-border); border-radius: 6px; padding: 6px 14px; cursor: pointer; font-weight: 500; }
+.ev-button:hover:not(:disabled) { border-color: var(--ev-muted); }
+.ev-button-primary { background: var(--ev-accent); color: var(--ev-on-accent); border-color: var(--ev-accent); }
+.ev-button-primary:hover:not(:disabled) { background: var(--ev-hot); border-color: var(--ev-hot); color: var(--ev-on-hot); }
+.ev-button-danger { border-color: var(--ev-red); }
+.ev-button-danger:hover:not(:disabled) { background: var(--ev-red); border-color: var(--ev-red); color: var(--ev-on-red); }
+
+/* Inputs */
+.ev-input, .ev-textarea, .ev-select { background: var(--ev-raise); color: var(--ev-text); border: 1px solid var(--ev-border); border-radius: 6px; padding: 6px 10px; }
+.ev-input { width: 100%; }
+.ev-textarea { width: 100%; min-height: 120px; resize: vertical; } /* CHOICE: 120 px tall */
+.ev-select { cursor: pointer; }
+.ev-select, .ev-input { max-width: 100%; }
+/* A label with a list beside it wraps the list under the words when the window is narrow. */
+label.ev-label:has(> select) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+label.ev-label:has(> select) > select { flex: 1 1 12rem; min-width: 0; }
+/* A dictionary word: the word and Delete on the first line, where it came from and Heard as on the second.
+   An opened Heard as takes the whole width below (2026-12-14, for the 400 px window). */
+.ev-dict-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 0; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--ev-border); }
+.ev-dict-word { grid-column: 1; grid-row: 1; overflow-wrap: anywhere; }
+.ev-dict-end { grid-column: 2; grid-row: 1; justify-self: end; }
+.ev-dict-end .ev-button { padding: 3px 12px; font-size: 13px; }
+.ev-dict-meta { grid-column: 1; grid-row: 2; margin: 0; font-size: 12px; }
+.ev-dict-open { grid-column: 2; grid-row: 2; justify-self: end; font-size: 13px; }
+.ev-dict-open[open] { grid-column: 1 / -1; grid-row: 3; justify-self: stretch; display: flex; flex-direction: column; gap: 6px; padding: 6px 0 4px; }
+.ev-dict-open > summary { cursor: pointer; color: var(--ev-muted); }
+.ev-dict-open[open] > summary { color: var(--ev-text); }
+.ev-slider { accent-color: var(--ev-accent); width: 160px; cursor: pointer; }
+.ev-toggle { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.ev-toggle input, input.ev-toggle { accent-color: var(--ev-accent); width: 18px; height: 18px; margin: 0; cursor: pointer; }
+.ev-lock { display: inline-flex; align-items: center; gap: 6px; color: var(--ev-muted); font-size: 13px; } /* padlock symbol and "Set by your organisation" come from lock.ts */
+
+/* Notices */
+.ev-notice { display: flex; align-items: center; gap: 10px; margin: 8px 16px 0; padding: 8px 12px; border-radius: 6px; background: var(--ev-raise); border: 1px solid var(--ev-border); border-left: 4px solid var(--ev-muted); }
+.ev-notice-learned { border-left-color: var(--ev-pass); }
+.ev-notice-problem { border-left-color: var(--ev-red); }
+/* 2026-12-13 (maintainer): an empty notice (no message) was drawn as a bar under each section. */
+.ev-notice:empty, .ev-notice-problem:empty { display: none; }
+/* 2026-12-13 (maintainer): model cards side by side, the speech cards in a scroll box of their own. */
+.ev-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; align-items: start; }
+.ev-card-grid > .ev-card { margin-bottom: 0; }
+.ev-card-scroll { max-height: 560px; overflow-y: auto; padding: 4px 6px 4px 0; margin-bottom: 16px; border-top: 1px solid var(--ev-border); border-bottom: 1px solid var(--ev-border); }
+
+/* History */
+.ev-history { list-style: none; margin: 8px 0 0; padding: 0; }
+.ev-history-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--ev-border); }
+/* 2026-12-14 (maintainer): the row's open button had no style of its own, so WebKit drew its light default button behind light text, and the three spans ran together ("19:550:12Also"). Now a dark, borderless row with three spaced columns. */
+.ev-history-open { flex: 1; min-width: 0; display: grid; grid-template-columns: max-content 3.2em minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 6px 8px; margin: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--ev-text); font: inherit; text-align: left; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.ev-history-open:hover { background: var(--ev-raise); border-color: var(--ev-border); }
+.ev-history-open:focus-visible { outline: 2px solid var(--ev-glow); outline-offset: 1px; }
+.ev-history-when { color: var(--ev-muted); white-space: nowrap; }
+.ev-history-length { color: var(--ev-muted); white-space: nowrap; text-align: right; }
+.ev-history-line { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A narrow window: the time and length on one line, the transcript's first words on the line below. */
+@media (max-width: 520px) {
+  .ev-history-open { grid-template-columns: max-content minmax(0, 1fr); column-gap: 10px; row-gap: 2px; }
+  .ev-history-length { text-align: left; }
+  .ev-history-line { grid-column: 1 / -1; }
+}
+/* A tick box keeps a little space from its words (the Tidy table sets its own). */
+label > input[type="checkbox"] { margin: 0 8px 0 0; vertical-align: -2px; }
+
+/* Model cards */
+.ev-card { background: var(--ev-raise); border: 1px solid var(--ev-border); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+.ev-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-weight: 500; margin-bottom: 6px; }
+.ev-card-lines { margin: 0 0 8px; color: var(--ev-muted); font-size: 13px; }
+.ev-card-lines > * { margin: 2px 0; }
+.ev-fit-easy, .ev-fit-close, .ev-fit-too-big { padding: 2px 0 2px 8px; border-left: 4px solid var(--ev-border); font-weight: 500; }
+.ev-fit-easy { border-left-color: var(--ev-pass); }
+.ev-fit-close { border-left-color: var(--ev-warn); }
+.ev-fit-too-big { border-left-color: var(--ev-red); }
+.ev-progress { width: 100%; height: 8px; accent-color: var(--ev-accent); }
+.ev-folded { margin: 12px 0; color: var(--ev-muted); }
+.ev-folded > summary { cursor: pointer; color: var(--ev-text); font-weight: 500; }
+.ev-code { background: var(--ev-navy); border: 1px solid var(--ev-border); border-radius: 6px; padding: 10px; font-family: var(--ev-mono); font-size: 12px; overflow-x: auto; white-space: pre; margin: 6px 0; }
+
+/* Recording pill: its own small window */
+.ev-pill { display: flex; align-items: center; gap: 10px; background: var(--ev-navy); color: var(--ev-text); border: 1px solid var(--ev-border); border-radius: 999px; padding: 8px 16px; min-height: 44px; }
+.ev-point { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--ev-glow); box-shadow: 0 0 8px var(--ev-glow); }
+.ev-meter { flex: none; width: 64px; height: 6px; border-radius: 3px; background: var(--ev-border); overflow: hidden; }
+.ev-meter-fill { height: 100%; width: 0; background: var(--ev-glow); transition: width 80ms linear; } /* CHOICE: 80 ms smoothing */
+
+/* Paste toast: its own small window */
+.ev-toast { background: var(--ev-navy); color: var(--ev-text); border: 1px solid var(--ev-border); border-radius: 10px; padding: 12px 14px; }
+.ev-toast-line { margin: 4px 0 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ev-toast-buttons { display: flex; gap: 8px; }
+.ev-toast-panel { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+
+/* First run and dialogs */
+.ev-first-run { max-width: 440px; margin: 0 auto; padding: 24px 16px; display: flex; flex-direction: column; gap: 12px; }
+.ev-dialog { background: var(--ev-raise); color: var(--ev-text); border: 1px solid var(--ev-border); border-radius: 10px; padding: 16px; max-width: 360px; }
+.ev-dialog::backdrop { background: rgba(0, 0, 0, 0.5); } /* CHOICE: a plain dim; not a brand colour */
+@media (prefers-reduced-motion: reduce) { .ev-meter-fill { transition: none; } }
+
+/* 2026-12-14: the tagline, in About and on the first first-run screen. */
+.ev-tagline { margin: -2px 0 10px; color: var(--ev-hot); font-weight: 500; }
+
+/* 2026-12-14 (maintainer): a bank of buttons kept together at the top of a tab, evenly spaced. */
+.ev-button-bank { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 6px; }
+.ev-button-bank > input[hidden] { display: none; }
+
+/* 2026-12-14 (maintainer): the header's glyph (46 Braille characters by 22 lines, about 300 px tall),
+   wordmark and tagline, centred; the status line and Start below. The glyph shrinks to fit a narrow window. */
+.ev-header { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px 16px 12px; }
+.ev-brand { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.ev-art { display: block; width: min(360px, 100%); height: auto; aspect-ratio: 360 / 300; margin: 0 0 2px; pointer-events: none; }
+.ev-brand .ev-wordmark { margin: 0; padding-left: 6px; font-weight: 300; font-size: 20px; letter-spacing: 6px; } /* the padding balances the last letter's spacing */
+.ev-brand .ev-tagline { margin: 0; font-size: 13px; }
+.ev-header-row { display: flex; align-items: center; gap: 12px; }
+.ev-header-row .ev-status-line { flex: 1; min-width: 0; }

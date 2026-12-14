@@ -1,0 +1,30 @@
+/* src/ui/hotkeys.css
+   2026-12-14 (maintainer): every key row in Settings > Hotkeys is the same grid. The label sits in a fixed
+   column, the shortcut in the next one (left-aligned, with a small note under it), and Change at the right edge.
+   The reason a shortcut was refused is on its own line under the row, across the full width. */
+.ev-hk-row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  padding: 6px 0;
+}
+.ev-hk-label { grid-column: 1; }
+.ev-hk-value { grid-column: 2; text-align: left; min-width: 0; }
+.ev-hk-shortcut { display: block; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ev-hk-note { display: block; color: var(--ev-muted); font-size: 12px; }
+.ev-hk-note:empty { display: none; }
+.ev-hk-actions { grid-column: 3; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+/* The same width for every Change button, so the buttons line up down the page. */
+.ev-hk-change { min-width: 10.5rem; }
+/* The reason takes the whole width of the row, on a line of its own. */
+.ev-hk-row > .ev-hk-message { grid-column: 1 / -1; margin: 4px 0 2px; }
+/* A narrow window (maintainer, 2026-12-14: it opens 400 px wide): the shortcut goes under its label, and Change sits
+   at the right of both lines, so nothing is squeezed into a one-letter column. */
+@media (max-width: 520px) {
+  .ev-hk-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
+  .ev-hk-label { grid-column: 1; grid-row: 1; }
+  .ev-hk-value { grid-column: 1; grid-row: 2; }
+  .ev-hk-actions { grid-column: 2; grid-row: 1 / span 2; }
+  .ev-hk-change { min-width: 6.5rem; }
+}

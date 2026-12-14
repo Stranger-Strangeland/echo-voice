@@ -1,0 +1,11 @@
+/* src/ui/settings-extra.css
+   2026-12-13: the short explanations under the MCP, Learning and Output settings. */
+.ev-explain { margin: 6px 0 10px; }
+.ev-explain > p { margin: 6px 0; }
+.ev-explain ol, .ev-explain ul { margin: 6px 0; padding-left: 22px; color: var(--ev-muted); font-size: 13px; }
+.ev-explain li { margin: 2px 0; }
+.ev-folded.ev-explain { margin: 6px 0 10px; }
+.ev-folded.ev-explain > summary { font-weight: 500; }
+.ev-mcp-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 8px 0; }
+/* A hidden part stays hidden although its class sets a display. */
+.ev-section [hidden] { display: none !important; }

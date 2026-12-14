@@ -1,0 +1,68 @@
+# Echo Voice: Rust package manifest. Copyright 2026 Ridgelines Research. GPL-3.0-only; see LICENSE and NOTICE.
+
+[package]
+name = "echo-voice"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "GPL-3.0-only"
+default-run = "echo-voice"
+
+[lib]
+name = "echo_voice_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "echo-voice"
+path = "src/main.rs"
+
+[[bin]]
+name = "echo-voice-mcp"
+path = "src/bin/echo-voice-mcp.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+tauri = { version = "2.13", features = ["tray-icon", "image-png", "macos-private-api"] } # Features checked against tauri 2.13.0 on crates.io; macos-private-api matches "macOSPrivateApi" in tauri.conf.json (the pill is transparent).
+tauri-plugin-global-shortcut = "2.4"
+tauri-plugin-single-instance = "2.5"
+tauri-plugin-dialog = "2.9"
+tauri-plugin-autostart = "2.7"
+tauri-plugin-opener = "2.7"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+transcribe-cpp = "0.6"
+cpal = "0.18"
+enigo = "0.6"
+arboard = "3.7"
+tiny_http = "0.12"
+interprocess = "2.4"
+ureq = "3.6"
+sha2 = "0.11"
+getrandom = "0.4"
+sysinfo = "0.40"
+dirs = "7.0"
+regex = "1" # Tidy rules (tidy/). Already in Cargo.lock (1.13.2) through other crates; no new package.
+
+[target.'cfg(target_os = "macos")'.dependencies]
+plist = "1.10"
+core-foundation = "0.10"
+# 2026-12-13: already in Cargo.lock through arboard 3.7 with the same features; no download.
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSPasteboard", "NSEvent", "block2"] }
+# 2026-12-14: objc2-foundation 0.3.2 is already in Cargo.lock (through objc2-app-kit); NSProcessInfo opts Echo Voice out of App Nap. No download.
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSProcessInfo", "NSString"] }
+# 2026-12-13: modifier-only shortcuts watch the modifier keys with an NSEvent monitor (hotkeys/modifier_monitor.rs).
+# block2 0.6.2 and objc2-app-kit's NSEvent feature are already in Cargo.lock through objc2-app-kit; no download.
+block2 = "0.6"
+transcribe-cpp = { version = "0.6", features = ["metal"] } # Feature `metal` checked on crates.io (transcribe-cpp).
+
+[target.'cfg(target_os = "windows")'.dependencies]
+winreg = "0.56"
+uiautomation = "0.25"
+transcribe-cpp = { version = "0.6", features = ["vulkan"] } # Feature `vulkan` checked on crates.io (transcribe-cpp).
+
+[target.'cfg(target_os = "linux")'.dependencies]
+atspi = "0.30"
+ashpd = { version = "0.14", features = ["global_shortcuts"] } # The global shortcuts portal is behind this feature (ashpd 0.14.3).
+transcribe-cpp = { version = "0.6", features = ["vulkan"] } # Feature `vulkan` checked on crates.io (transcribe-cpp).

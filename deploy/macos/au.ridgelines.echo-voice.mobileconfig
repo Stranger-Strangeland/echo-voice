@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Replace both UUIDs before use. -->
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadIdentifier</key>
+	<string>au.ridgelines.echo-voice.policy</string>
+	<key>PayloadDisplayName</key>
+	<string>Echo Voice policy (sample)</string>
+	<key>PayloadOrganization</key>
+	<string>Ridgelines Research</string>
+	<key>PayloadScope</key>
+	<string>System</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>PayloadUUID</key>
+	<string>00000000-0000-4000-8000-000000000001</string>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadType</key>
+			<string>au.ridgelines.echo-voice</string>
+			<key>PayloadIdentifier</key>
+			<string>au.ridgelines.echo-voice.policy.payload</string>
+			<key>PayloadDisplayName</key>
+			<string>Echo Voice</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadUUID</key>
+			<string>00000000-0000-4000-8000-000000000002</string>
+			<key>mcp</key>
+			<string>allowed</string>
+			<key>mcp_http</key>
+			<string>off</string>
+			<key>mcp_dictionary_add</key>
+			<string>off</string>
+			<key>mcp_tidy_edit</key>
+			<string>off</string>
+			<key>max_retention</key>
+			<integer>4320</integer>
+			<key>default_retention</key>
+			<integer>1440</integer>
+			<key>auto_paste</key>
+			<string>allowed</string>
+			<key>learn_from_other_apps</key>
+			<string>allowed</string>
+			<key>learning</key>
+			<string>allowed</string>
+			<key>model_download</key>
+			<string>allowed</string>
+			<key>models_allowed</key>
+			<array>
+				<string>whisper-large-v3-turbo</string>
+			</array>
+			<key>cleanup_model</key>
+			<string>allowed</string>
+			<!--
+			model_folder and dictionary_file are left out of this sample. Their form is:
+			<key>model_folder</key>
+			<string>/Library/Application Support/Echo Voice/models</string>
+			<key>dictionary_file</key>
+			<string>/Library/Application Support/Echo Voice/words.txt</string>
+			-->
+		</dict>
+	</array>
+</dict>
+</plist>

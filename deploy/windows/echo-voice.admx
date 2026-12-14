@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- deploy/windows/echo-voice.admx -->
+<!-- Echo Voice by Ridgelines Research: machine policy definitions for the thirteen policy keys. -->
+<!-- CHOICE: policy names, element ids and string ids are internal identifiers, chosen as stable PascalCase forms of the key names. -->
+<policyDefinitions xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   revision="1.0"
+                   schemaVersion="1.0"
+                   xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+
+  <policyNamespaces>
+    <target prefix="echovoice" namespace="RidgelinesResearch.Policies.EchoVoice" />
+  </policyNamespaces>
+
+  <resources minRequiredRevision="1.0" />
+
+  <supportedOn>
+    <definitions>
+      <!-- CHOICE: the definition's internal name; its display text is the given "Windows 10 22H2 and later". -->
+      <definition name="SUPPORTED_EchoVoice" displayName="$(string.Windows10_22H2_AndLater)" />
+    </definitions>
+  </supportedOn>
+
+  <categories>
+    <category name="EchoVoice" displayName="$(string.EchoVoice)" />
+  </categories>
+
+  <policies>
+
+    <!-- On-off keys: an enum writes the string "off" or "allowed" to the value of the key's name. -->
+
+    <policy name="Mcp" class="Machine" displayName="$(string.Mcp)" explainText="$(string.Mcp_Explain)"
+            key="Software\Policies\Ridgelines Research\Echo Voice" valueName="mcp" presentation="$(presentation.Mcp)">
+      <parentCategory ref="EchoVoice" />
+      <supportedOn ref="SUPPORTED_EchoVoice" />
+      <elements>
+        <enum id="Mcp" valueName="mcp">
+          <item displayName="$(string.Off)">
+            <value><string>off</string></value>
+          </item>
+          <item displayName="$(string.Allowed)">
+            <value><string>allowed</string></value>
+          </item>
+        </enum>
+      </elements>
+    </policy>
+
+    <policy name="McpHttp" class="Machine" displayName="$(string.McpHttp)" explainText="$(string.McpHttp_Explain)"
+            key="Software\Policies\Ridgelines Research\Echo Voice" valueName="mcp_http" presentation="$(presentation.McpHttp)">
+      <parentCategory ref="EchoVoice" />
+      <supportedOn ref="SUPPORTED_EchoVoice" />
+      <elements>
+        <enum id="McpHttp" valueName="mcp_http">
+          <item displayName="$(string.Off)">
+            <value><string>off</string></value>
+          </item>
+          <item displayName="$(string.Allowed)">
+            <value><string>allowed</string></value>
+          </item>
+        </enum>
+      </elements>
+    </policy>
+
+    <policy name="McpDictionaryAdd" class="Machine" displayName="$(string.McpDictionaryAdd)" explainText="$(string.McpDictionaryAdd_Explain)"
+            key="Software\Policies\Ridgelines Research\Echo Voice" valueName="mcp_dictionary_add" presentation="$(presentation.McpDictionaryAdd)">
+      <parentCategory ref="EchoVoice" />
+      <supportedOn ref="SUPPORTED_EchoVoice" />
+      <elements>
+        <enum id="McpDictionaryAdd" valueName="mcp_dictionary_add">
+          <item displayName="$(string.Off)">
+            <value><string>off</string></value>
+          </item>
+          <item displayName="$(string.Allowed)">
+            <value><string>allowed</string></value>
+          </item>
+        </enum>
+      </elements>
+    </policy>
+
+    <policy name="McpTidyEdit" class="Machine" displayName="$(string.McpTidyEdit)" explainText="$(string.McpTidyEdit_Explain)"
+            key="Software\Policies\Ridgelines Research\Echo Voice" valueName="mcp_tidy_edit" presentation="$(presentation.McpTidyEdit)">
+      <parentCategory ref="EchoVoice" />
+      <supportedOn ref="SUPPORTED_EchoVoice" />
+      <elements>
+        <enum id="McpTidyEdit" valueName="mcp_tidy_edit">
+          <item displayName="$(string.Off)">
+            <value><string>off</string></value>
+          </item>
+          <item displayName="$(string.Allowed)">
+            <value><string>allowed</string></value>
+          </item>
+        </enum>
+      </elements>
+    </policy>
+
+    <policy name="AutoPaste" class="Machine" displayName="$(string.AutoPaste)" explainText="$(string.AutoPaste_Explain)"
+            key="Software\Policies\Ridgelines Research\Echo Voice" valueName="auto_paste" presentation="$(presentation.AutoPaste)">
+      <parentCategory ref="EchoVoice" />
+      <supportedOn ref="SUPPORTED_EchoVoice" />
+      <elements>
+        <enum id="AutoPaste" valueName="auto_paste">
+          <item displayName="$(string.Off)">
+            <value><string>off</string></value>
+          </item>
+          <item displayName="$(string.Allowed)">
+            <value><string>allowed</string></value>
+          </item>
+        </enum>
+      </elements>
+    </policy>
+
+    <policy name="LearnFromOtherApps" class="Machine" displayName="$(string.LearnFromOtherApps)" explainText="$(string.LearnFromOtherApps_Explain)"
+            key="Software\Policies\Ridgelines Research\Echo Voice" valueName="learn_from_other_apps" presentation="$(presentation.LearnFromOtherApps)">
+      <parentCategory ref="EchoVoice" />
+      <supportedOn ref="SUPPORTED_EchoVoice" />
+      <elements>
+        <enum id="LearnFromOtherApps" valueName="learn_from_other_apps">
+          <item displayName="$(string.Off)">
+            <value><string>off</string></value>
+          </item>
+          <item displayName="$(string.Allowed)">
+            <value><string>allowed</string></value>
+          </item>
+        </enum>
+      </elements>
+    </policy>
+
+    <policy name="Learning" class="Machine" displayName="$(string.Learning)" explainText="$(string.Learning_Explain)"
+            key="Software\Policies\Ridgelines Research\Echo Voice" valueName="learning" presentation="$(presentation.Learning)">
+      <parentCategory ref="EchoVoice" />
+      <supportedOn ref="SUPPORTED_EchoVoice" />
+      <elements>
+        <enum id="Learning" valueName="learning">
+          <item displayName="$(string.Off)">
+            <value><string>off</string></value>
+          </item>
+          <item displayName="$(string.Allowed)">
+            <value><string>allowed</string></value>
+          </item>
+        </enum>
+      </elements>
+    </policy>
+
+    <policy name="ModelDownload" class="Machine" displayName="$(string.ModelDownload)" explainText="$(string.ModelDownload_Explain)"
+            key="Software\Policies\Ridgelines Research\Echo Voice" valueName="model_download" presentation="$(presentation.ModelDownload)">
+      <parentCategory ref="EchoVoice" />
+      <supportedOn ref="SUPPORTED_EchoVoice" />
+      <elements>
+        <enum id="ModelDownload" valueName="model_download">
+          <item displayName="$(string.Off)">
+            <value><string>off</string></value>
+          </item>
+          <item displayName="$(string.Allowed)">
+            <value><string>allowed</string></value>
+          </item>
+        </enum>
+      </elements>
+    </policy>
+
+    <policy name="CleanupModel" class="Machine" displayName="$(string.CleanupModel)" explainText="$(string.CleanupModel_Explain)"
+            key="Software\Policies\Ridgelines Research\Echo Voice" valueName="cleanup_model" presentation="$(presentation.CleanupModel)">
+      <parentCategory ref="EchoVoice" />
+      <supportedOn ref="SUPPORTED_EchoVoice" />
+      <elements>
+        <enum id="CleanupModel" valueName="cleanup_model">
+          <item displayName="$(string.Off)">
+            <value><string>off</string></value>
+          </item>
+          <item displayName="$(string.Allowed)">
+            <value><string>allowed</string></value>
+          </item>
+        </enum>
+      </elements>
+    </policy>
+
+    <!-- Retention in minutes, 1 to 43,200 (30 days). -->
+
+    <policy name="MaxRetention" class="Machine" displayName="$(string.MaxRetention)" explainText="$(string.MaxRetention_Explain)"
+            key="Software\Policies\Ridgelines Research\Echo Voice" valueName="max_retention" presentation="$(presentation.MaxRetention)">
+      <parentCategory ref="EchoVoice" />
+      <supportedOn ref="SUPPORTED_EchoVoice" />
+      <elements>
+        <decimal id="MaxRetention" valueName="max_retention" minValue="1" maxValue="43200" />
+      </elements>
+    </policy>
+
+    <policy name="DefaultRetention" class="Machine" displayName="$(string.DefaultRetention)" explainText="$(string.DefaultRetention_Explain)"
+            key="Software\Policies\Ridgelines Research\Echo Voice" valueName="default_retention" presentation="$(presentation.DefaultRetention)">
+      <parentCategory ref="EchoVoice" />
+      <supportedOn ref="SUPPORTED_EchoVoice" />
+      <elements>
+        <decimal id="DefaultRetention" valueName="default_retention" minValue="1" maxValue="43200" />
+      </elements>
+    </policy>
+
+    <!-- Allowed model ids, a multi-string value. -->
+
+    <policy name="ModelsAllowed" class="Machine" displayName="$(string.ModelsAllowed)" explainText="$(string.ModelsAllowed_Explain)"
+            key="Software\Policies\Ridgelines Research\Echo Voice" valueName="models_allowed" presentation="$(presentation.ModelsAllowed)">
+      <parentCategory ref="EchoVoice" />
+      <supportedOn ref="SUPPORTED_EchoVoice" />
+      <elements>
+        <multiText id="ModelsAllowed" valueName="models_allowed" />
+      </elements>
+    </policy>
+
+    <!-- Organisation paths, plain string values. -->
+
+    <policy name="ModelFolder" class="Machine" displayName="$(string.ModelFolder)" explainText="$(string.ModelFolder_Explain)"
+            key="Software\Policies\Ridgelines Research\Echo Voice" valueName="model_folder" presentation="$(presentation.ModelFolder)">
+      <parentCategory ref="EchoVoice" />
+      <supportedOn ref="SUPPORTED_EchoVoice" />
+      <elements>
+        <text id="ModelFolder" valueName="model_folder" />
+      </elements>
+    </policy>
+
+    <policy name="DictionaryFile" class="Machine" displayName="$(string.DictionaryFile)" explainText="$(string.DictionaryFile_Explain)"
+            key="Software\Policies\Ridgelines Research\Echo Voice" valueName="dictionary_file" presentation="$(presentation.DictionaryFile)">
+      <parentCategory ref="EchoVoice" />
+      <supportedOn ref="SUPPORTED_EchoVoice" />
+      <elements>
+        <text id="DictionaryFile" valueName="dictionary_file" />
+      </elements>
+    </policy>
+
+  </policies>
+
+</policyDefinitions>

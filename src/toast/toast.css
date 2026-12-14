@@ -1,0 +1,41 @@
+/* src/toast/toast.css */
+/* 2026-12-13 (maintainer): the paste toast was clipped on macOS 26, with a scroll bar and half a Copy button.
+   Loaded after ui/styles.css, so these rules win by coming later at the same or higher weight.
+   The window is made as tall as the card (toast-fit.ts), so the card has no fixed height and the window never scrolls.
+   Colours come from the same variables as the rest of the app, so light and dark both follow the system. */
+
+html, body { height: auto; overflow: hidden; }
+body { margin: 0; }
+
+/* A hidden attribute must win over the display values below. */
+.ev-toast [hidden] { display: none !important; }
+
+.ev-toast { margin: 0; border-radius: 10px; }
+
+/* The heading: bold, wraps to as many as 3 lines, then an ellipsis. */
+.ev-toast .ev-toast-heading {
+  margin: 0 0 6px; font-weight: 600;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3;
+  overflow: hidden; white-space: normal; overflow-wrap: anywhere;
+}
+
+/* The preview of the text: up to 2 lines, then an ellipsis. */
+.ev-toast .ev-toast-preview {
+  margin: 0 0 10px; color: var(--ev-muted);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  overflow: hidden; white-space: normal; overflow-wrap: anywhere;
+}
+
+/* The Copied and Discarded notes. */
+.ev-toast .ev-toast-note { margin: 0 0 10px; white-space: normal; }
+
+/* The buttons stay whole: they never shrink, and wrap to a second row rather than being cut off. */
+.ev-toast .ev-toast-buttons { flex-wrap: wrap; }
+.ev-toast .ev-toast-buttons .ev-button { flex: none; white-space: nowrap; }
+
+/* A sentence from the core, in a box of its own that scrolls only if the sentence is very long. */
+.ev-toast .ev-notice { margin: 8px 0 0; max-height: 5.5em; overflow-y: auto; }
+
+/* The Show panel: the text scrolls inside its own box; the buttons below it stay pinned and visible. */
+.ev-toast .ev-toast-panel { margin-top: 6px; }
+.ev-toast .ev-toast-panel .ev-textarea { height: 13em; min-height: 6em; max-height: 14em; resize: none; overflow-y: auto; }
