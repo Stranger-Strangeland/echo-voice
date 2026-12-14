@@ -19,7 +19,7 @@ Run these from the project root, in order.
 
 1. `npm install` installs the packages for the window and the tools.
 2. Download the two bundled model files into `src-tauri/resources/models/`: `whisper-large-v3-turbo/whisper-large-v3-turbo-Q4_K_M.gguf` (its address and SHA-256 sum are in `src-tauri/src/models/catalogue.rs`) and `silero-vad/silero-vad-v6.2-F32.gguf` (from transcribe.cpp's `handy-computer/silero-vad-v6.2-gguf`). Check each file's SHA-256 sum before you build. The Inter font and the icons are already in the repository.
-3. In `src-tauri`, run `cargo build --bin echo-voice-mcp`. Copy the program to `src-tauri/binaries/echo-voice-mcp-<target triple>`. Get the triple from the `host:` line of `rustc -vV`.
+3. Get your target triple from the `host:` line of `rustc -vV`. Put a placeholder at `src-tauri/binaries/echo-voice-mcp-<target triple>` first (any small file will do), because Tauri checks that this file exists before it builds anything. Then, in `src-tauri`, run `cargo build --bin echo-voice-mcp` and copy the program it makes (`src-tauri/target/debug/echo-voice-mcp`) over the placeholder.
 4. `npm run tauri dev` starts the app in development.
 
 `src-tauri/Cargo.lock` and `package-lock.json` fix the exact versions.

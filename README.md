@@ -18,9 +18,18 @@ The only network use is a model download. That happens only after you click Down
 
 Transcripts are kept for at most 30 days. The limit is fixed in the code, and no setting or policy can raise it.
 
-## Source only, for now
+## Installing a release
 
-This repository shares the source code only. There are no ready-made installers yet: Echo Voice has been tested on macOS, and releases will follow once it has also been tested on Windows and Linux. To try it now, build it from source, as Building below explains.
+A macOS installer for Apple silicon is on the Releases page, with its SHA-256 sum. Windows and Linux installers will follow once Echo Voice has been tested there. Until then, build it from source, as Building below explains.
+
+Check the sum before you install. Run `shasum -a 256 <file>` and compare the result with the sum on the Releases page.
+
+The installer is not signed by Apple, so macOS warns you the first time you open Echo Voice:
+
+1. Open Echo Voice once. macOS says it could not verify that Echo Voice is free of malware. Click Done.
+2. Open System Settings > Privacy & Security and scroll down to the message about Echo Voice.
+3. Click Open Anyway and confirm with your password. You only do this once.
+4. Echo Voice needs the Microphone and Accessibility permissions. Grant them when it asks.
 
 ## Building
 
