@@ -1,3 +1,5 @@
+<img width="400" height="420" alt="header-a1" src="https://github.com/user-attachments/assets/f49f213d-bb52-4264-a275-269248b2d3d2" />
+
 # Echo Voice
 
 *Keep your voice data nice and close.*
