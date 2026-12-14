@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // tests/tidy-text.test.ts
 // Tests the pure helpers for the Tidy tab in src/ui/tidy-text.ts.
 

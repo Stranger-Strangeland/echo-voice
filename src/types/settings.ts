@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/types/settings.ts
 // TypeScript mirrors of the shared settings and hotkey types.
 

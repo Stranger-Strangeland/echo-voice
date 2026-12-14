@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/models/catalogue.rs
 //! The fixed catalogue of speech models offered by Echo Voice.
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/policy/merge.rs
 //! Combines the policy reports of two sources into one, keeping the strictest value of each key.
 

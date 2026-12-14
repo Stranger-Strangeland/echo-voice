@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/audio_dsp.rs
 // Tests the pure audio helpers: channel mixing, sample conversion, resampling and level metering.
 

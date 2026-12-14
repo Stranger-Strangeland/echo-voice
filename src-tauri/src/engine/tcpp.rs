@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/engine/tcpp.rs
 //! Adapts a transcribe.cpp model and session to the speech engine interface.
 

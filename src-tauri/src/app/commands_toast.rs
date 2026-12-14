@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/app/commands_toast.rs
 //! The window's commands for the paste toast: read it, copy or discard its transcript, hide it and size its panel and fit its height.
 

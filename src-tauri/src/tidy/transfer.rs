@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/tidy/transfer.rs
 //! Export and import of the tidy rules table, so rules can be shared between installs (2026-12-14,
 //! maintainer: "import/export controls for the rules list").

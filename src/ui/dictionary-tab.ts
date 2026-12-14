@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/dictionary-tab.ts
 // Renders the Dictionary tab of the main window: one box to add a word, the entry list, and import, export and the starter list.
 

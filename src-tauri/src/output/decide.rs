@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/output/decide.rs
 //! Decides how a finished transcript is handed over: a paste, or the toast with a reason.
 

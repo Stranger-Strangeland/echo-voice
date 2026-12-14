@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/settings-tab.ts
 // Builds the Settings tab and saves changes through the Rust core.
 //

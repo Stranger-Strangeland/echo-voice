@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/policy_merge.rs
 // Tests merging organisation policy reports and choosing the stricter on-off value.
 

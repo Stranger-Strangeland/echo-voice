@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/settings-output.ts
 // Builds the Output part of Settings: auto-paste, paste method, clipboard, paste toast time and spelling.
 import { el } from './dom';

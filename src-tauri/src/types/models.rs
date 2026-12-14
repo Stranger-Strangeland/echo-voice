@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/types/models.rs
 //! Shared types for the speech models: their catalogue entries, download progress, and the models view the window shows.
 use serde::{Deserialize, Serialize};

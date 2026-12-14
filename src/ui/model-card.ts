@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/model-card.ts
 // The model table of Settings > Model: one row for each speech model, opening to its plain-words details and buttons.
 

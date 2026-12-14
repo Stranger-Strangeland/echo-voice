@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/api/settings.ts
 // Calls the Rust core for the Settings tab: reading and saving settings, hotkey checks, microphones, retention, the About page and the first run.
 

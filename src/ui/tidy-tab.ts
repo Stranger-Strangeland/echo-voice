@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/tidy-tab.ts
 // The Tidy tab of the main window: the on/off switch, a Try it box, and the table of tidy rules with an inline editor.
 // Added 2026-12-14. The rules and their checks live in the Rust core (src-tauri/src/tidy/); this file shows them.

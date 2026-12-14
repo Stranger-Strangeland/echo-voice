@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/mcp/socket.rs
 //! The local socket server for MCP and the bridge's client connection to it.
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/focus/probe.rs
 //! Chooses the focus probe for the system this program was built for.
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/models_catalogue.rs
 // Tests that the model catalogue lists the right rows and that the download host rules allow only the named hosts.
 

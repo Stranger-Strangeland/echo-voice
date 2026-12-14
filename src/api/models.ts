@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/api/models.ts
 // Calls the Rust core's model commands for the window: the model list, downloads, imports, deletes and the model in use.
 

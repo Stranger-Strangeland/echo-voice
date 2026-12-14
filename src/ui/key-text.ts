@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/key-text.ts
 // Turns a key press into a shortcut written in the form the core uses, and shows a shortcut the way each system does.
 

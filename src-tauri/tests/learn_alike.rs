@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/learn_alike.rs
 // Tests the sound key and the mishearing test that decide which corrections Echo Voice learns.
 

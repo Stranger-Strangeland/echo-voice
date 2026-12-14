@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/audio/capture.rs
 //! Captures mono audio samples from the selected microphone into a channel.
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/app/commands_dictionary.rs
 //! The window's commands for the dictionary: list, add, change, delete, undo, import, export and the starter list.
 

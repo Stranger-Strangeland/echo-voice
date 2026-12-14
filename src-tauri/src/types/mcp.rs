@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/types/mcp.rs
 //! The shared types for the MCP servers: one logged tool call, and what the window shows about the servers.
 

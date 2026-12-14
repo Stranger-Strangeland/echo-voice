@@ -6,9 +6,9 @@ by Ridgelines Research
 
 Echo Voice is a desktop app for Windows, macOS and Linux. It turns speech into text on your computer and hands the text over by paste, by a paste toast, by copy, or through MCP. It keeps a dictionary that learns from your corrections, and it deletes transcripts after a time you set.
 
-Echo Voice has been tested on macOS. Windows and Linux support is written but not yet tested; reports and fixes are welcome.
+Echo Voice has been tested on macOS. Windows and Linux support is written but not yet tested; reports are welcome.
 
-Echo Voice is not a meeting recorder, a calendar tool, a coach, or a cloud service. It has no accounts and no translation. It does not rewrite text with AI. The optional clean-up model only tidies the text.
+Echo Voice is not a meeting recorder, a calendar tool, a coach, or a cloud service. It has no accounts and no translation. It does not rewrite text with AI: tidying is deterministic, using preset rules, and you can add your own rules by hand or through MCP. Adding rules through MCP has been tested; adding them by hand has not yet.
 
 ## Local only
 
@@ -17,6 +17,16 @@ Nothing leaves the machine. Echo Voice never writes audio to disk: audio is held
 The only network use is a model download. That happens only after you click Download, and only from the hosts named in the model list. The MCP servers listen on this computer only, at 127.0.0.1. MCP is off until you turn it on.
 
 Transcripts are kept for at most 30 days. The limit is fixed in the code, and no setting or policy can raise it.
+
+## Installing a release
+
+Installers are on the Releases page, each with its SHA-256 sum. Check the sum before you install: run `shasum -a 256 <file>` on macOS or Linux, or `Get-FileHash <file>` in PowerShell on Windows, and compare the result with the sum on the Releases page.
+
+The installers are not signed by Apple or Microsoft, so your system warns you the first time you open Echo Voice:
+
+- **macOS:** open Echo Voice once. macOS says it could not verify that Echo Voice is free of malware; click Done. Open System Settings > Privacy & Security, scroll down to the message about Echo Voice, click **Open Anyway**, and confirm with your password. You do this only once. Echo Voice needs the Microphone and Accessibility permissions; grant them when it asks.
+- **Windows:** if SmartScreen says "Windows protected your PC", click **More info**, then **Run anyway**.
+- **Linux:** no extra step.
 
 ## Building
 
@@ -47,6 +57,10 @@ cargo test
 ## Documentation
 
 The guide for people who use Echo Voice, and the pages for developers, are in the `docs/` folder.
+
+## Contributing
+
+Pull requests are not accepted; bug reports and suggestions are welcome as issues. See `CONTRIBUTING.md`.
 
 ## Licence
 

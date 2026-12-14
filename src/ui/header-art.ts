@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/header-art.ts
 // Echo Voice's ribbon (maintainer, 2026-12-14): a twisting ribbon of fine dotted lines in pine, mint and
 // white, with the recording point (Ridgelines gold) in the middle. Drawn on a canvas at the screen's own resolution, so the

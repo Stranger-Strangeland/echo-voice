@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/learn/store.rs
 //! Reading and writing `pairs.json`, the file of correction pairs waiting to be learned.
 

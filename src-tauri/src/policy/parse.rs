@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/policy/parse.rs
 //! Reads the organisation policy keys from JSON text or key and value pairs, reading bad values as their strictest.
 

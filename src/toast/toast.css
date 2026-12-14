@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Copyright 2026 Ridgelines Research */
 /* src/toast/toast.css */
 /* 2026-12-13 (maintainer): the paste toast was clipped on macOS 26, with a scroll bar and half a Copy button.
    Loaded after ui/styles.css, so these rules win by coming later at the same or higher weight.

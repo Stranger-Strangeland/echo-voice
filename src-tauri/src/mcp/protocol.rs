@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/mcp/protocol.rs
 //! The MCP server's message handling: the tool host trait, one client session, and the JSON-RPC methods.
 

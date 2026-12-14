@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/output/clipboard.rs
 //! Reading and writing the system clipboard, with private markers for a paste.
 

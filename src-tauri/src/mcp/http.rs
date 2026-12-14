@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/mcp/http.rs
 //! The MCP HTTP address: a tiny_http server on 127.0.0.1 that answers JSON-RPC over POST with token, origin and session checks.
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/api/dictionary.ts
 // Calls from the window to the Rust core's dictionary commands.
 

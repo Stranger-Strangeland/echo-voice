@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/models_verify.rs
 // Tests the model checksum verification and model install helpers.
 

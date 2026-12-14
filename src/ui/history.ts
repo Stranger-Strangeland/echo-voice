@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/history.ts
 // Renders the History list of held transcripts on the Home tab.
 

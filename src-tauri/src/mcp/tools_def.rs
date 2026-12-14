@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/mcp/tools_def.rs
 //! The MCP server's name, instructions, protocol versions and tool definitions.
 

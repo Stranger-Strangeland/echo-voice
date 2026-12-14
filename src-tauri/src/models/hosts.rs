@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/models/hosts.rs
 //! Restricts model download addresses to the hosts permitted by Echo Voice.
 

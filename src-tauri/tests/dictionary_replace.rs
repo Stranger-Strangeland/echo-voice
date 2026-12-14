@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/dictionary_replace.rs
 // This file tests how the dictionary replaces misheard words and fixes word forms.
 

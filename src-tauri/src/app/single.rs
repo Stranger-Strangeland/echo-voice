@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/app/single.rs
 //! Handles a second start of Echo Voice by passing its arguments to the running app.
 

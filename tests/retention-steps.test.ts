@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // tests/retention-steps.test.ts
 // Tests the retention steps, their labels and the transcript retention foot line.
 import { describe, it, expect } from 'vitest';

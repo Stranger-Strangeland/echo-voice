@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/types/settings.rs
 //! The shapes of the person's settings, hotkeys and effective settings, as they cross into the window.
 use serde::{Deserialize, Serialize};

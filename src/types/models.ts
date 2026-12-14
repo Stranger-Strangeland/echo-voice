@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/types/models.ts
 // The model catalogue types the window uses to list, download and choose the speech models.
 

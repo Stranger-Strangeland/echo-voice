@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/tidy_rules.rs
 // Tests the tidy rules engine, the rules table, the rules file, the rules held in the app's state, and that
 // old settings files (with the removed clean-up model's fields) still load.

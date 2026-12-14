@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/tidy/rules.rs
 //! Checks and edits the rules table: add, change, delete, move and reset. Pure functions on a list of
 //! rules; files, state and events are in `ops.rs`.

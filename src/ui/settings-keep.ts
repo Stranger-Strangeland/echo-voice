@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/settings-keep.ts
 // What each Settings section owns, so a save changes only that section's fields and the page need not be redrawn.
 // 2026-12-13 (maintainer's test on macOS 26: ticking a box redrew every section and jumped to the top).

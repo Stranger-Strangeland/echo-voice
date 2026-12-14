@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/settings-general.ts
 // General settings for login, the Dock, the recording pill and macOS Accessibility.
 import { el } from './dom';

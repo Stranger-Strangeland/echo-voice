@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/mcp/http_check.rs
 //! Checks each request to the MCP HTTP address before it is handled: the bearer token, the Origin header, the session id and the method.
 

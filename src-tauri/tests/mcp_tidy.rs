@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/mcp_tidy.rs
 // Tests the MCP tidy rule tools against a real app state held in a temporary data folder: who may change
 // which rule, and that add, update, move and remove work end to end through `run_tool`.

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/learn/alike.rs
 //! The alike test: whether a correction pair is a mishearing rather than a rewrite.
 

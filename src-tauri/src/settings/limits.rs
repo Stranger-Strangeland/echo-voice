@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/settings/limits.rs
 //! Holds retention steps and every settings range to their limits, with no files or clock.
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/app/handover_flow.rs
 //! Hands a finished transcript over by paste, by the paste toast, or by copy, and starts the watch after a paste.
 

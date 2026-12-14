@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/focus/watch.rs
 //! The pure state of the watch window, which follows a pasted text in another app's field and picks out the person's edit.
 

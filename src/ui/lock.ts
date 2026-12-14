@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/lock.ts
 // Shows the padlock note for settings the organisation has locked, and tells whether a setting is locked.
 import { el } from './dom';

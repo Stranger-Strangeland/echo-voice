@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/engine/worker.rs
 //! Runs the speech engine on its own thread, one piece at a time, and reports the text as it comes.
 use std::panic::{catch_unwind, AssertUnwindSafe};

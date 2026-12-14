@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/mcp/servers.rs
 //! Starts and stops the local MCP socket server and the optional HTTP server so that they match the settings in force.
 // NOTE: `AppState.mcp_running` is `Mutex<Option<McpRunning>>` and `AppState.paths` is a `DataPaths` (checked against app/state.rs); this file treats None as nothing running.

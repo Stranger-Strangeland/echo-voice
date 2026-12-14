@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/policy_parse.rs
 // Tests organisation policy JSON parsing, strict fallbacks, problem reports and key order.
 

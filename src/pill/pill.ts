@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/pill/pill.ts
 // The recording pill window: an Ember point, a still waveform of the microphone level, and a cancel button.
 

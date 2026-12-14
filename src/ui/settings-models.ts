@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/settings-models.ts
 // Builds the Model part of Settings: the speech model table, and the models left out.
 import { el, clear } from './dom';

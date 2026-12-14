@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/dictionary/starter.rs
 //! The optional Australian starter list, read from the resource file and parsed into word lines.
 

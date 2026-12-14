@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/settings-mic.ts
 // The Microphone section of Settings: the microphone to use and the longest recording.
 

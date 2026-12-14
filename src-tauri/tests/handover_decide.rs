@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/handover_decide.rs
 // Tests the handover decision, the toast headings, the handover text, the focus kinds and the watch window that reads a field after a paste.
 use echo_voice_lib::focus::kind::{FocusKind, FocusProbe, UnknownProbe};

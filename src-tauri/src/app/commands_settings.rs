@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/app/commands_settings.rs
 //! The Tauri commands for the Settings tabs: settings, hotkeys, microphones, retention, About, first run, learning pause and accessibility.
 
@@ -54,18 +56,14 @@ pub fn retention_change_count(app: AppHandle, minutes: u32) -> u32 {
     count_older_than(&metas, now_ms(), minutes)
 }
 
-/// Builds the About panel: version, network use, the policy report, the data folder and the licences.
-#[tauri::command]
-pub fn get_about(app: AppHandle) -> About {
-    let state = app_state(&app);
-    let paths = state.paths.clone();
-    let network = read_netlog(&paths.network_file);
-    let policy = lock(&state.policy).clone();
+/// The attribution that section 7(b) of the licence terms in NOTICE requires on the About screen.
+/// Do not change it: `tests/about_attribution.rs` holds it to the exact wording.
+pub const ATTRIBUTION: &str = "Echo Voice by Ridgelines Research (https://ridgelines.au)";
+
+/// The About panel's licence lines, Echo Voice's own first.
+pub fn about_licences() -> Vec<LicenceLine> {
     let mut licences = Vec::new();
-    licences.push(LicenceLine {
-        name: "Echo Voice by Ridgelines Research (https://ridgelines.au)".to_string(),
-        licence: "GPL-3.0-only".to_string(),
-    });
+    licences.push(LicenceLine { name: ATTRIBUTION.to_string(), licence: "GPL-3.0-only".to_string() });
     for info in catalogue() {
         licences.push(LicenceLine { name: info.name.clone(), licence: info.licence.clone() });
     }
@@ -75,6 +73,17 @@ pub fn get_about(app: AppHandle) -> About {
         name: "Inter".to_string(),
         licence: "SIL Open Font Licence".to_string(),
     });
+    licences
+}
+
+/// Builds the About panel: version, network use, the policy report, the data folder and the licences.
+#[tauri::command]
+pub fn get_about(app: AppHandle) -> About {
+    let state = app_state(&app);
+    let paths = state.paths.clone();
+    let network = read_netlog(&paths.network_file);
+    let policy = lock(&state.policy).clone();
+    let licences = about_licences();
     About {
         // Checked at compile, 2026-12-12 (builds against tauri 2.13 and its plugins): the exact way to read the package version from an AppHandle.
         version: app.package_info().version.to_string(),

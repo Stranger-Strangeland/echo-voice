@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/dictionary/store.rs
 
 //! Reading and writing the dictionary file and the organisation word list.

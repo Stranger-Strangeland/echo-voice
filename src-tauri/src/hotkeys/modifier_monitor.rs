@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/hotkeys/modifier_monitor.rs
 //! Watches for modifier-only shortcuts (Control+Shift and the like) and turns them into key presses and releases.
 //!

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/vad_pieces.rs
 // Tests how speech is cut into pieces and how the energy detector tells speech from quiet.
 

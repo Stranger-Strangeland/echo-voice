@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Copyright 2026 Ridgelines Research */
 /* src/ui/styles.css */
 /* Fonts: Inter as one variable font (weights 100 to 900, Latin), in src/assets/. Nothing is loaded from the web. */
 @font-face { font-family: 'Inter'; font-weight: 100 900; font-style: normal; font-display: swap; src: url('../assets/Inter-Variable.woff2') format('woff2-variations'), url('../assets/Inter-Variable.woff2') format('woff2'); }

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/output/keys.rs
 //! Sends the paste keystroke and types text out as keystrokes, through enigo.
 

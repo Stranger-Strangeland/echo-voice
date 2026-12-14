@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/mcp_http_token.rs
 // Tests MCP HTTP request checks and bearer token creation, comparison and storage.
 

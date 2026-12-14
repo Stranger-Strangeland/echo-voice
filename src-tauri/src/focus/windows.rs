@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/focus/windows.rs
 //! The Windows focus probe, which asks UI Automation about the field that has the focus.
 

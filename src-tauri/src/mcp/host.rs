@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/mcp/host.rs
 //! The ToolHost that answers MCP tool calls from the app's shared state.
 

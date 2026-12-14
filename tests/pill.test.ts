@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // tests/pill.test.ts: the pill's level-to-bar mapping (2026-12-14).
 import { describe, it, expect } from 'vitest';
 import { barHeight } from '../src/pill/pill';

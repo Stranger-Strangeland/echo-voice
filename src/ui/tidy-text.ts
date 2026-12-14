@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/tidy-text.ts
 // Plain-text helpers for the Tidy tab: kind names, which fields a kind uses, a blank rule and a summary of what fired.
 // Added 2026-12-14 with the tidy rules; pure, so it is tested without a window.

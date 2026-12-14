@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/store/retention.rs
 //! Works out which stored transcripts have passed the retention time the person set, and how often to sweep for them.
 

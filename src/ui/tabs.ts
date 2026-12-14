@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/tabs.ts
 // The tab list of the main window: buttons with role tab, arrow keys to move between them.
 

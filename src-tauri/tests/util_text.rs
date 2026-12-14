@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/util_text.rs
 // Tests the text counting, comparison, edit distance and whole-word helpers.
 

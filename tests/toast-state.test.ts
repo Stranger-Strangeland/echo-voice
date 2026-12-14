@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // tests/toast-state.test.ts
 // Tests the paste toast's state transitions, timers and text helpers.
 import { describe, it, expect } from 'vitest';

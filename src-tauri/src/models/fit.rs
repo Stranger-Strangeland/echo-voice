@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/models/fit.rs
 //! Describes whether a model fits the computer and formats its size for people.
 

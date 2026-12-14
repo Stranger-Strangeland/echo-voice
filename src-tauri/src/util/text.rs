@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/util/text.rs
 //! Small pure text helpers for counting words, comparing words and measuring how alike two texts are.
 

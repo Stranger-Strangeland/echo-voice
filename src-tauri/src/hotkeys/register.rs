@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/hotkeys/register.rs
 //! Registers the global shortcuts and turns their press and release events into recording actions.
 

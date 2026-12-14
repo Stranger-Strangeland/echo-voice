@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/learn_learner.rs
 // Tests the learning-from-edits path: changed runs, correction pairs, and the learner.
 

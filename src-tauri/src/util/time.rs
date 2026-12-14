@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/util/time.rs
 //! Reads the system clock and converts between milliseconds since 1970 and UTC time text.
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/tidy_transfer.rs
 // Export and import of the tidy rules (2026-12-14). Pure functions first, then the import
 // through `tidy::ops` against a state in a temp folder (never the real data folder).

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // tests/tidy-tab.test.ts
 // Tests the pure logic behind the Tidy tab (src/ui/tidy-rows.ts and kindHelp in src/ui/tidy-text.ts):
 // row patching by id, ordering, what a starting rule allows, the save payload, the debounce and the plain words.

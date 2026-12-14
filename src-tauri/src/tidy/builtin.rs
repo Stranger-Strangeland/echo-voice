@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/tidy/builtin.rs
 //! The starting rules, in the order they apply, and how to bring them back.
 

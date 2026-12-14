@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/retention-steps.ts
 // The retention steps and their labels, and the foot line that says how long transcripts are kept.
 

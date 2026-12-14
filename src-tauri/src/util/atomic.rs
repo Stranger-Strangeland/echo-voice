@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/util/atomic.rs
 //! Safe file helpers: whole-file writes by temporary file and rename, plain reads, line appends and removals.
 

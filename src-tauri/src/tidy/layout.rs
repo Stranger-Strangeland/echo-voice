@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/tidy/layout.rs
 //! Spoken layout commands (2026-12-14, maintainer): "new line", "new paragraph", "new bullet", "new number" and
 //! "sub bullet" turn into line breaks, blank lines and list markers.

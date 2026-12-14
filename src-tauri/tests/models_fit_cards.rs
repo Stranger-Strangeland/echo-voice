@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/models_fit_cards.rs
 // Tests model memory and disk fit wording, size formatting, and catalogue cards.
 use echo_voice_lib::models::cards::{build_cards, models_view};

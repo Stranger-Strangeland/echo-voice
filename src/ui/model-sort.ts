@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/model-sort.ts
 // Sorting and parameter counting for the model table of Settings > Model.
 

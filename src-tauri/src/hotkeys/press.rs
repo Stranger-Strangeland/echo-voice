@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/hotkeys/press.rs
 //! Tracks toggle-key presses so a tap toggles listening and a hold can stop it.
 

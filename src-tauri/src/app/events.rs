@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/app/events.rs
 //! Sends events from the Rust core to the app's windows, and records the phase.
 

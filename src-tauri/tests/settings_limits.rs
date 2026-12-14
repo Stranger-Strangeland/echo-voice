@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/settings_limits.rs
 // Checks the retention steps and labels, the retention and hold-time clamps, and the settings ranges in `settings::limits`.
 

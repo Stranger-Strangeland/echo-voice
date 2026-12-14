@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/app/state.rs
 //! The shared state of the whole app: one `AppState` held in an `Arc`, with a mutex per field.
 

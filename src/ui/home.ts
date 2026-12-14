@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/home.ts
 // The Home tab of the main window: the latest transcript, the search box, the history and the retention foot line.
 

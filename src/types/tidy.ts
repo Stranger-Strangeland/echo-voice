@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/types/tidy.ts
 // TypeScript mirrors of the tidy rules types (src-tauri/src/types/tidy.rs). Added 2026-12-14: the clean-up
 // model was removed and these rules, kept in tidy-rules.json, tidy the transcript instead.

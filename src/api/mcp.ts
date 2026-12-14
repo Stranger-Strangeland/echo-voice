@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/api/mcp.ts
 // Calls the Rust core for the MCP settings: whether it is on, its switches, and a new token.
 

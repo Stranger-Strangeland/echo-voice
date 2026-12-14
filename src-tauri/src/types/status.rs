@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/types/status.rs
 //! The status, pill, toast, notice and About types the window and the app share.
 use serde::{Deserialize, Serialize};

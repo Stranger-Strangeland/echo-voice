@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/models/cards.rs
 //! Builds the model cards and complete model view from the catalogue, machine capacity and organisation policy.
 

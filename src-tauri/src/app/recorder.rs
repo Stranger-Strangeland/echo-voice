@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/app/recorder.rs
 //! Runs the microphone, pause detection and speech worker for each recording.
 use crate::app::events::{emit_notice, emit_pill, set_phase};

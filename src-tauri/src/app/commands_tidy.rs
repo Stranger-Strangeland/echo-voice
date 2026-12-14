@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/app/commands_tidy.rs
 //! The window's commands for the tidy rules: list, save, delete, move, reset and preview.
 //!

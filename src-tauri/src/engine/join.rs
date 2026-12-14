@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/engine/join.rs
 //! Joins speech pieces into transcript text and trims live text for the pill.
 

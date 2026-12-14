@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/app/windows.rs
 //! Creates and places the app's three windows: the main window, the recording pill and the paste toast.
 

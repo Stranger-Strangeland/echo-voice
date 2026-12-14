@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/platform.ts
 // Tells the rest of the window which system it runs on and the local time offset.
 

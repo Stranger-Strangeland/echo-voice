@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/hotkeys/taken.rs
 //! A small table of well-known system shortcuts, so a refusal can say who already uses the shortcut.
 

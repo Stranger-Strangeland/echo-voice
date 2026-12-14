@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/mcp/token.rs
 //! Makes, stores and checks the bearer token that guards the MCP socket and the HTTP address.
 use std::path::Path;

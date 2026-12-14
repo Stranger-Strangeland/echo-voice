@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/vad/silero.rs
 //! Silero VAD speech detector using transcribe.cpp with energy-detector fallback.
 

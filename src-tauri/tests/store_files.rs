@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/store_files.rs
 // Integration tests for the transcript files and the index of Echo Voice's store.
 

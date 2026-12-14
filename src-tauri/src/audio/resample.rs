@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/audio/resample.rs
 //! Audio sample format conversion, mono mixing and linear resampling to 16 kHz.
 

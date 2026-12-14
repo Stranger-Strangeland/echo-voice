@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // tests/format.test.ts
 // Tests the pure formatting helpers in src/ui/format.ts.
 

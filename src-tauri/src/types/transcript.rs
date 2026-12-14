@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/types/transcript.rs
 //! The shared types for a finished transcript, its text, and how it was handed over.
 use serde::{Deserialize, Serialize};

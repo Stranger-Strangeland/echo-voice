@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/first-run.ts
 // Builds the skippable first-run screens and finishes setup through the core.
 import { clear, el } from './dom';

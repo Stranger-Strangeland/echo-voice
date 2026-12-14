@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/policy/source_macos.rs
 //! Reads the macOS managed preferences policy file.
 

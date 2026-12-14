@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/policy/source_windows.rs
 //! Reads organisation policy values from the Windows registry.
 

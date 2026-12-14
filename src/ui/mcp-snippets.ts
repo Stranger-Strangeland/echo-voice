@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/mcp-snippets.ts
 // Builds the copyable setup blocks that Settings > MCP shows for each MCP client.
 
@@ -33,8 +35,8 @@ export function mcpSnippets(info: McpInfo): Snippet[] {
     },
     {
       title: 'Mistral Vibe',
-      // CHECK: confirm the Mistral Vibe config.toml block against Mistral Vibe's own documentation.
-      where: 'config.toml',
+      // Checked 2026-12-14 against Mistral's Vibe CLI docs (configuration, MCP servers): [[mcp_servers]] with name, transport "stdio" and command.
+      where: '~/.vibe/config.toml',
       text: `[[mcp_servers]]\nname = "echo-voice"\ntransport = "stdio"\ncommand = ${path}`,
     },
     {

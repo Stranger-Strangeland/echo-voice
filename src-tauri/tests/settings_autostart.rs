@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/settings_autostart.rs
 // Tests when start at login is written to the system: at start-up and when the wish changes, not on every save.
 

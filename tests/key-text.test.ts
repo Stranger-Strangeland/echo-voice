@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // tests/key-text.test.ts
 // Tests shortcutFromKey and displayShortcut from src/ui/key-text.ts.
 

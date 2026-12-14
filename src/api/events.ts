@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/api/events.ts
 // Subscribes to the events the Rust core sends to the windows and hands their payloads on.
 

@@ -27,7 +27,8 @@
     ],
     "resources": {
       "resources/starter-words.txt": "starter-words.txt",
-      "resources/models/": "models/"
+      "resources/models/": "models/",
+      "resources/licences/": "licences/"
     },
     "externalBin": ["binaries/echo-voice-mcp"],
     "copyright": "Copyright 2026 Ridgelines Research. Licensed under GPL-3.0-only.",

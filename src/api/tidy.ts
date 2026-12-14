@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/api/tidy.ts
 // Calls from the window to the Rust core's tidy rules commands. Each change answers with the whole table,
 // and also reaches every window as the `tidy-rules` event (see `onTidyRules` in events.ts).

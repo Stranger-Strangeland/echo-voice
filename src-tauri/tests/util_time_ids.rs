@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/util_time_ids.rs
 // These integration tests cover UTC time formatting and parsing, the system clock, and transcript and dictionary identifiers.
 

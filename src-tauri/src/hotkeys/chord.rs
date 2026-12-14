@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/hotkeys/chord.rs
 //! Tells when a modifier-only shortcut (a chord such as Control+Shift) is pressed and released.
 //!

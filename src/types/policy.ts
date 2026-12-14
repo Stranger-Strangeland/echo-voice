@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/types/policy.ts
 // The organisation policy's shared types: the switches a policy file may set, the policy itself, and the report of what was read.
 /** A policy switch: 'off' turns the feature off, 'allowed' lets the person use it. */

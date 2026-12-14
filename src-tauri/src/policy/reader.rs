@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/policy/reader.rs
 //! Reads and merges organisation policy from the system source and policy file.
 

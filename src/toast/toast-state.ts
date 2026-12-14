@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/toast/toast-state.ts
 // The paste toast's state machine: open, show, copy, discard, hide.
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/util/paths.rs
 //! Works out where Echo Voice keeps its files in the system's app-data folder and makes the folders.
 

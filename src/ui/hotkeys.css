@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Copyright 2026 Ridgelines Research */
 /* src/ui/hotkeys.css
    2026-12-14 (maintainer): every key row in Settings > Hotkeys is the same grid. The label sits in a fixed
    column, the shortcut in the next one (left-aligned, with a small note under it), and Change at the right edge.

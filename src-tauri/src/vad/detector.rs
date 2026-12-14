@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/vad/detector.rs
 //! Voice activity detection trait and audio frame length at 16 kHz.
 

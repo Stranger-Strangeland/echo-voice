@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/bin/echo-voice-mcp.rs
 //! The MCP bridge program: it relays one MCP client's lines between standard input and output and the running app's local socket.
 

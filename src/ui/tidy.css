@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Copyright 2026 Ridgelines Research */
 /* src/ui/tidy.css */
 /* The Tidy tab: the Try it box, the rules table and its inline editor. The table itself uses model-table.css (mt-*).
    Colours come from the variables in styles.css; the pine greens are this tab's accents (2026-12-14). */

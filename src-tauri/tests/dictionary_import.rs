@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/dictionary_import.rs
 // Tests the dictionary import formats: .txt, Markdown and CSV (2026-12-14, maintainer).
 

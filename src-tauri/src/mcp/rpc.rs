@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/mcp/rpc.rs
 //! Parses JSON-RPC 2.0 messages and builds result or error responses for MCP.
 

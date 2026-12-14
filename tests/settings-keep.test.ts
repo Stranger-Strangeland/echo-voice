@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // tests/settings-keep.test.ts
 // Tests the section field lists and keys in src/ui/settings-keep.ts (the Settings page is no longer redrawn on each save).
 import { describe, it, expect } from 'vitest';

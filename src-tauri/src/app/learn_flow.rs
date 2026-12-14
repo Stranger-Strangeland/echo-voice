@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/app/learn_flow.rs
 //! Learns dictionary words from the person's corrections, in the window and after a paste into another app.
 

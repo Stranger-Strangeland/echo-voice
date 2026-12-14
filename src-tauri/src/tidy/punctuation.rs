@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/tidy/punctuation.rs
 //! Spoken punctuation (2026-12-14, maintainer): "hello comma world" gives "hello, world", "is it ready question mark"
 //! gives "is it ready?" and "open bracket see above close bracket" gives "(see above)".

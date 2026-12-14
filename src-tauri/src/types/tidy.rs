@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/types/tidy.rs
 //! The tidy rules and the result of applying them, as they are saved in `tidy-rules.json` and cross into the window.
 //!

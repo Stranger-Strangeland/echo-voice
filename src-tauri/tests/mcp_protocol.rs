@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/mcp_protocol.rs
 // Tests the MCP JSON-RPC session, tool results and bounded call log with a fake host.
 use echo_voice_lib::mcp::calls::{push_call, MAX_CALLS};

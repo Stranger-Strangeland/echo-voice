@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/models/install.rs
 //! Finds, imports and deletes the model files held by Echo Voice.
 

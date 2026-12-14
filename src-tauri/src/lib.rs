@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/lib.rs
 //! The crate root of echo_voice_lib: it declares the modules and starts the Tauri app.
 // NOTE: the leaf `pub mod` lines below have no `///` comment, to keep this file short.

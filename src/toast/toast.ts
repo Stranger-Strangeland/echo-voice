@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/toast/toast.ts
 // Draws the paste toast window and runs its timer, its buttons and its Show panel against the core.
 

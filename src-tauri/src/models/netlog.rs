@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/models/netlog.rs
 //! This file appends and reads the network.jsonl log of model downloads shown in Settings > About.
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/api/toast.ts
 // Calls the core's toast commands so the toast window can read, copy, discard, hide and open the paste toast.
 

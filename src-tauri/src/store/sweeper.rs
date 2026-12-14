@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/store/sweeper.rs
 //! Periodic sweep that deletes expired transcripts and correction pairs.
 

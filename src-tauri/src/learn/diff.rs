@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/learn/diff.rs
 
 //! Finds the changed runs between an original transcript and an edited one.

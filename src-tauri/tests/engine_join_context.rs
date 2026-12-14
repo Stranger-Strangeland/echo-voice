@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/engine_join_context.rs
 // Tests the join rule for a pause that is not a sentence end, and the context handed to the engine for later pieces.
 

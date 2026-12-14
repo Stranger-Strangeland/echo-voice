@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/notices.ts
 // Shows the one-line notices (info, learned words and problems) in the window's notice area.
 import { el } from './dom';

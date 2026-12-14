@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/app/background.rs
 //! Runs the retention sweep and the policy re-read on one background thread.
 

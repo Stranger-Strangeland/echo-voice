@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/dictionary/io_text.rs
 //! The word-list text format for the dictionary: parsing, export, import and the organisation word list.
 

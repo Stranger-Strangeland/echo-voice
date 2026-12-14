@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/dictionary-import.ts
 // The plain words and small helpers for the dictionary's Import button: which files it takes, how a file is
 // told apart, and the sentence said afterwards. (2026-12-14, maintainer: .txt, .md and .csv.)

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/engine/hint.rs
 //! Builds the dictionary hint and model language prefix passed to a speech engine before transcription.
 

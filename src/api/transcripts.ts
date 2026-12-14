@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/api/transcripts.ts
 // Thin wrappers that call the Rust core's transcript commands from the window.
 

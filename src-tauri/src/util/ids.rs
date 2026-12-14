@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/util/ids.rs
 //! Builds transcript ids and the numbered ids of dictionary entries.
 

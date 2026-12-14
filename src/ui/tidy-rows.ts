@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/tidy-rows.ts
 // Pure helpers for the Tidy tab's rules table: who may be deleted, where a rule may move, what makes a row
 // look different, and how to patch the rows in place.

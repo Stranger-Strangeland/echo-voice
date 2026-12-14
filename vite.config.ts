@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // vite.config.ts
 // Build and test settings for the Echo Voice window: the three HTML pages, the dev server port and the Vitest set-up.
 import { defineConfig } from 'vitest/config';

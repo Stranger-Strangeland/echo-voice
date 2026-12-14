@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/app/tray.rs
 //! Builds the Echo Voice tray menu and keeps its icon and items in step with the app.
 

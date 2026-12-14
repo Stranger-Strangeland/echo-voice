@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/app/startup.rs
 //! Starts the Echo Voice core: folders, settings, policy, state, windows, tray, hotkeys, background work and the engine.
 

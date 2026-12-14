@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/tidy_punctuation.rs
 // Tests spoken punctuation (2026-12-14, maintainer): "comma", "full stop", "question mark" and the rest become marks;
 // "dot" and "period" never do; Whisper's own marks around the spoken words are never doubled.

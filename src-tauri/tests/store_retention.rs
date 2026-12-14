@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/tests/store_retention.rs
 // Tests the retention rules of src-tauri/src/store/retention.rs and the meta builder of src-tauri/src/store/index.rs.
 

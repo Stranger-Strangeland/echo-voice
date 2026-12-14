@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // tests/dictionary-import.test.ts
 // Tests the Import button's pure parts (src/ui/dictionary-import.ts): the file kinds it takes, how a file's format
 // is told, and the sentence said after an import.

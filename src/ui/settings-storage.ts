@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/settings-storage.ts
 // The Storage section of Settings: how long transcripts are kept, the data folder, and deleting them.
 

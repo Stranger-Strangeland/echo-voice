@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/learn/pairs.rs
 //! The correction pairs file in memory: counting pairs, choosing the ready ones, removing and expiring them.
 

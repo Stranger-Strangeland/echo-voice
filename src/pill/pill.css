@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Copyright 2026 Ridgelines Research */
 /* src/pill/pill.css: the recording pill (2026-12-14, maintainer). */
 /* The window is transparent; the page must be too, or a square shows behind the rounded pill. */
 html, body { background: transparent !important; margin: 0; padding: 0; overflow: hidden; height: 100%; }

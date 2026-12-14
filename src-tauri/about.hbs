@@ -1,0 +1,22 @@
+# Third-party notices: Rust crates
+
+Echo Voice is built with the Rust crates below, for every system it supports. This file is made by cargo-about from `src-tauri/about.toml`; do not edit it by hand.
+
+{{#each overview}}
+- {{{name}}} ({{count}})
+{{/each}}
+
+{{#each licenses}}
+## {{{name}}}
+
+Used by:
+
+{{#each used_by}}
+- {{{crate.name}}} {{{crate.version}}}{{#if crate.repository}} ({{{crate.repository}}}){{/if}}
+{{/each}}
+
+```
+{{{text}}}
+```
+
+{{/each}}

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/types/policy.rs
 //! The types for the organisation policy: its switches, its keys, and the report of what was read.
 use serde::{Deserialize, Serialize};

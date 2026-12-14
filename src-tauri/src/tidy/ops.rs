@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/tidy/ops.rs
 //! The tidy rules held in the app's state: list, save, delete, move, reset, preview and count hits.
 //!

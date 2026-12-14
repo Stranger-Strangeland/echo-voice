@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/types/dictionary.rs
 //! The dictionary's word entries, the correction pairs it learns from, and the files that hold them.
 

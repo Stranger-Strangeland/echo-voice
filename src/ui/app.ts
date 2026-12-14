@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/app.ts
 // The main window's start-up: it loads the settings, shows the first run or the four tabs, and keeps the page up to date with the core's events.
 

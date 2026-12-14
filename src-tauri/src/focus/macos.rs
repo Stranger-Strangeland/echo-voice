@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/focus/macos.rs
 //! The macOS focus probe, which reads the focused field through the AX accessibility API.
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/ui/settings-learning.ts
 // The Learning section of Settings: learning from corrections, watching the pasted field, and the times before learning.
 

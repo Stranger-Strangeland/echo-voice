@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/app/commands_mcp.rs
 //! The window's commands for MCP: its state, its switches and a new token.
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/engine/engine.rs
 //! Defines the shared speech engine interface and the dictionary hints supplied to it.
 

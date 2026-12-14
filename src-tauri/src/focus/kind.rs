@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/focus/kind.rs
 //! The kinds of focused field a probe reports, and the trait each system's focus probe implements.
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // tests/model-sort.test.ts
 // Tests the pure model sort: the parameter count reading and the ordering of model cards.
 import { describe, it, expect } from 'vitest';

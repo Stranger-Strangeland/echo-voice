@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/vad/pieces.rs
 //! Cuts 16 kHz audio frames into speech pieces for the engine, keeping a short pre-roll.
 

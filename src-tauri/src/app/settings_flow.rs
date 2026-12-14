@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/app/settings_flow.rs
 //! Works out the settings in force after the organisation policy, saves the person's settings and watches for policy changes.
 

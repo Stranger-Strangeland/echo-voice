@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/learn/learner.rs
 //! Learns dictionary words from the person's corrections, and undoes a learned word.
 

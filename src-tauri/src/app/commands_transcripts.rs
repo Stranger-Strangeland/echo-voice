@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/app/commands_transcripts.rs
 //! The Tauri commands the windows call for status, the transcript list, copying, discarding, editing and listening.
 

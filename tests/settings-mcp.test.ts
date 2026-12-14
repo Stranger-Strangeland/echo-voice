@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // tests/settings-mcp.test.ts
 // Tests the words of the MCP switch-on confirmation in src/ui/settings-mcp.ts.
 import { describe, it, expect } from 'vitest';

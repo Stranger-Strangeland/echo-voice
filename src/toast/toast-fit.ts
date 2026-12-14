@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src/toast/toast-fit.ts
 // Keeps the paste toast's window as tall as its card: measures the card and tells the core, so nothing is clipped.
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Ridgelines Research
 // src-tauri/src/spelling/spell.rs
 //! Turns the model's US spellings into Australian or British ones, word by word, keeping each word's case pattern.
 
