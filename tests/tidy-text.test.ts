@@ -72,7 +72,7 @@ describe('tidy-text', () => {
   });
 
   it('shows a layout action in plain words, and an unknown one as it is', () => {
-    expect(LAYOUT_ACTIONS.map((a) => a.value)).toEqual(['lineBreak', 'paragraph', 'bullet', 'numbered', 'subBullet']);
+    expect(LAYOUT_ACTIONS.map((a) => a.value)).toEqual(['lineBreak', 'paragraph', 'bullet', 'numbered', 'subBullet', 'saidNumber', 'joinPauses']);
     expect(layoutActionLabel('bullet')).toBe('Bullet (- )');
     expect(layoutActionLabel('numbered')).toBe('Numbered (1. )');
     expect(layoutActionLabel('lineBreak')).toBe('Line break');

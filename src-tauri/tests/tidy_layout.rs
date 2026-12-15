@@ -10,7 +10,7 @@ use echo_voice_lib::output::keys::type_lines;
 use echo_voice_lib::tidy::builtin::{
     builtin_rules, upgrade_repeat_exceptions, with_missing_builtins, BUILTIN_FILLERS, BUILTIN_LAYOUT_BULLET,
     BUILTIN_LAYOUT_NEW_LINE, BUILTIN_LAYOUT_NUMBERED, BUILTIN_LAYOUT_PARAGRAPH, BUILTIN_LAYOUT_SUB_BULLET,
-    BUILTIN_PUNCTUATION, BUILTIN_REPEATED, BUILTIN_SENTENCE_CASE, BUILTIN_SPACING, DEFAULT_BULLET, DEFAULT_NUMBERED,
+    BUILTIN_PAUSES, BUILTIN_PUNCTUATION, BUILTIN_REPEATED, BUILTIN_SAID_NUMBER, BUILTIN_SENTENCE_CASE, BUILTIN_SPACING, DEFAULT_BULLET, DEFAULT_NUMBERED,
     DEFAULT_PUNCTUATION, DEFAULT_REPEAT_EXCEPTIONS,
 };
 use echo_voice_lib::tidy::engine::apply_rules;
@@ -178,8 +178,8 @@ fn the_layout_starting_rules_are_before_spacing_and_cannot_be_deleted_or_changed
     assert_eq!(
         ids,
         [
-            BUILTIN_FILLERS, BUILTIN_REPEATED, BUILTIN_LAYOUT_NEW_LINE, BUILTIN_LAYOUT_PARAGRAPH, BUILTIN_LAYOUT_BULLET,
-            BUILTIN_LAYOUT_NUMBERED, BUILTIN_LAYOUT_SUB_BULLET, BUILTIN_PUNCTUATION, BUILTIN_SPACING, BUILTIN_SENTENCE_CASE
+            BUILTIN_FILLERS, BUILTIN_PAUSES, BUILTIN_REPEATED, BUILTIN_LAYOUT_NEW_LINE, BUILTIN_LAYOUT_PARAGRAPH, BUILTIN_LAYOUT_BULLET,
+            BUILTIN_LAYOUT_NUMBERED, BUILTIN_SAID_NUMBER, BUILTIN_LAYOUT_SUB_BULLET, BUILTIN_PUNCTUATION, BUILTIN_SPACING, BUILTIN_SENTENCE_CASE
         ]
     );
     assert!(rules.iter().filter(|r| r.kind == TidyKind::Layout).all(|r| r.enabled && !r.note.is_empty()));
@@ -226,8 +226,8 @@ fn an_old_table_gains_the_layout_rules_before_spacing_and_the_new_repeat_list() 
     assert_eq!(
         ids,
         [
-            BUILTIN_FILLERS, BUILTIN_REPEATED, BUILTIN_LAYOUT_NEW_LINE, BUILTIN_LAYOUT_PARAGRAPH, BUILTIN_LAYOUT_BULLET,
-            BUILTIN_LAYOUT_NUMBERED, BUILTIN_LAYOUT_SUB_BULLET, BUILTIN_PUNCTUATION, BUILTIN_SPACING, BUILTIN_SENTENCE_CASE, "r-mine"
+            BUILTIN_FILLERS, BUILTIN_PAUSES, BUILTIN_REPEATED, BUILTIN_LAYOUT_NEW_LINE, BUILTIN_LAYOUT_PARAGRAPH, BUILTIN_LAYOUT_BULLET,
+            BUILTIN_LAYOUT_NUMBERED, BUILTIN_SAID_NUMBER, BUILTIN_LAYOUT_SUB_BULLET, BUILTIN_PUNCTUATION, BUILTIN_SPACING, BUILTIN_SENTENCE_CASE, "r-mine"
         ]
     );
     assert_eq!(loaded.iter().find(|r| r.id == BUILTIN_REPEATED).unwrap().find, DEFAULT_REPEAT_EXCEPTIONS);
@@ -288,9 +288,9 @@ fn a_missing_starting_rule_goes_back_next_to_its_neighbours() {
     rules.insert(0, spacing);
     let loaded = with_missing_builtins(rules);
     assert_eq!(loaded[0].id, BUILTIN_LAYOUT_NEW_LINE);
-    assert_eq!(loaded[5].id, BUILTIN_PUNCTUATION);
-    assert_eq!(loaded[6].id, BUILTIN_SPACING);
-    assert_eq!(loaded[7].id, BUILTIN_FILLERS);
+    assert_eq!(loaded[6].id, BUILTIN_PUNCTUATION);
+    assert_eq!(loaded[7].id, BUILTIN_SPACING);
+    assert_eq!(loaded[8].id, BUILTIN_FILLERS);
 }
 
 // ---- Type it out ----
@@ -405,14 +405,14 @@ fn whispers_own_spellings_of_dot_point_are_matched_from_maintainers_transcript()
     // "dot" of "next dot point" as a full stop.
     assert_eq!(
         tidy("I also say... next.point I say dotpoint rather than bulletpoint"),
-        "I also say...\n- I say\n- rather than\n-"
+        "I also say\n- I say\n- rather than\n-"
     );
     assert_eq!(tidy("next. point apples new.point pears .point figs"), "- apples\n- pears\n- figs");
     assert_eq!(tidy("Next.Point apples"), "- apples");
     // the maintainer's second raw sentence: a capital and "..." around the phrase still match, and nothing is left of the dots.
     assert_eq!(
         tidy("I say... Point number one... rather than... new number."),
-        "I say...\n1. rather than...\n2."
+        "I say\n1. rather than\n2."
     );
 }
 

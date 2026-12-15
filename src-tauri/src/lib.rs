@@ -89,6 +89,7 @@ pub mod tidy {
     pub mod layout;
     pub mod punctuation;
     pub mod rules;
+    pub mod said;
     pub mod store;
     pub mod ops;
     pub mod transfer;

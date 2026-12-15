@@ -22,7 +22,7 @@ use crate::types::tidy::{TidyKind, TidyResult, TidyRule};
 pub const MAX_PATTERN_CHARS: usize = 500;
 
 /// Abbreviations whose full stop does not end a sentence, so the next word keeps its case.
-const ABBREVIATIONS: [&str; 14] = [
+pub(crate) const ABBREVIATIONS: [&str; 14] = [
     "mr", "mrs", "ms", "dr", "prof", "sr", "jr", "st", "vs", "etc", "approx", "inc", "ltd", "fig",
 ];
 
@@ -165,7 +165,7 @@ fn next_match(re: &Regex, text: &str, from: usize, whole: bool) -> Option<(usize
 
 /// Whether a word may take a capital without damage: it starts with a lower-case letter and has no
 /// capital inside (iPhone, eBay) and nothing that makes it an address, such as "." "@" "/" inside.
-fn can_capitalise(word: &str) -> bool {
+pub(crate) fn can_capitalise(word: &str) -> bool {
     let core = word.trim_matches(|c: char| !c.is_alphanumeric());
     let Some(first) = core.chars().next() else { return false };
     if !first.is_alphabetic() || !first.is_lowercase() {
@@ -178,7 +178,7 @@ fn can_capitalise(word: &str) -> bool {
 }
 
 /// The word at the start of `text` (up to white space).
-fn first_word(text: &str) -> &str {
+pub(crate) fn first_word(text: &str) -> &str {
     text.split(char::is_whitespace).next().unwrap_or("")
 }
 

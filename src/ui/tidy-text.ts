@@ -16,6 +16,8 @@ export const LAYOUT_ACTIONS: readonly { value: TidyLayoutAction; label: string }
   { value: 'bullet', label: 'Bullet (- )' },
   { value: 'numbered', label: 'Numbered (1. )' },
   { value: 'subBullet', label: 'Indented bullet' },
+  { value: 'saidNumber', label: 'Said number (4. )' },
+  { value: 'joinPauses', label: 'No pause dots' },
 ];
 
 /** The window's words for a layout action; an unknown or empty one is shown as it is, so it can be seen and fixed. */

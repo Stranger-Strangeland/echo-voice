@@ -23,7 +23,8 @@ pub enum TidyKind {
     RepeatedWords,
     /// Spoken layout commands (2026-12-14, maintainer). `find` lists the phrases that are said, separated by commas
     /// ("new bullet, next bullet"); `replace` holds one layout action: "lineBreak", "paragraph", "bullet",
-    /// "numbered" or "subBullet" (see `tidy/layout.rs`). Whole phrases only, capital letters ignored.
+    /// "numbered", "subBullet", "saidNumber" or "joinPauses" (see `tidy/layout.rs` and `tidy/said.rs`). Whole
+    /// phrases only, capital letters ignored.
     Layout,
     /// Spoken punctuation (2026-12-14, maintainer): "comma", "full stop", "question mark" and the like become the
     /// mark. `find` lists the phrases said (comma-separated). With `replace` empty each phrase gives its own

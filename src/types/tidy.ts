@@ -23,9 +23,10 @@ export type TidyKind = 'remove' | 'replace' | 'pattern' | 'repeatedWords' | 'lay
 /**
  * What a layout rule does, as it is written in `replace`:
  * lineBreak (a new line), paragraph (a blank line), bullet ("- "), numbered ("1. ", "2. ", counting on within one
- * run of numbered items) and subBullet (four spaces, then "- ").
+ * run of numbered items), subBullet (four spaces, then "- "), saidNumber (a numbered item at a number said on its
+ * own; `find` lists the number words) and joinPauses (takes out the "..." of a pause; `find` lists the marks).
  */
-export type TidyLayoutAction = 'lineBreak' | 'paragraph' | 'bullet' | 'numbered' | 'subBullet';
+export type TidyLayoutAction = 'lineBreak' | 'paragraph' | 'bullet' | 'numbered' | 'subBullet' | 'saidNumber' | 'joinPauses';
 
 /** Who made the rule: one of the starting rules, the person, or a connected app (MCP). */
 export type TidySource = 'builtIn' | 'person' | 'mcp';

@@ -3,6 +3,7 @@
 // src-tauri/src/tidy/builtin.rs
 //! The starting rules, in the order they apply, and how to bring them back.
 
+use crate::tidy::said::NUMBER_WORDS;
 use crate::types::tidy::{TidyKind, TidyRule, TidySource};
 
 /// The id of the filler-word rule.
@@ -15,6 +16,9 @@ pub const BUILTIN_LAYOUT_PARAGRAPH: &str = "builtin-layout-paragraph";
 pub const BUILTIN_LAYOUT_BULLET: &str = "builtin-layout-bullet";
 pub const BUILTIN_LAYOUT_NUMBERED: &str = "builtin-layout-numbered";
 pub const BUILTIN_LAYOUT_SUB_BULLET: &str = "builtin-layout-sub-bullet";
+/// The ids of the pause rule and the said-number rule (2026-12-16).
+pub const BUILTIN_PAUSES: &str = "builtin-layout-pauses";
+pub const BUILTIN_SAID_NUMBER: &str = "builtin-layout-said-number";
 /// The id of the spoken-punctuation rule (2026-12-14, maintainer).
 pub const BUILTIN_PUNCTUATION: &str = "builtin-punctuation";
 /// The id of the spacing rule.
@@ -74,6 +78,8 @@ pub fn builtin_rules() -> Vec<TidyRule> {
     vec![
         builtin(BUILTIN_FILLERS, TidyKind::Remove, DEFAULT_FILLERS,
             "Takes out filler sounds such as um and uh, and the commas left around them."),
+        builtin_with(BUILTIN_PAUSES, TidyKind::Layout, "..., \u{2026}", "joinPauses",
+            "Takes out the dots (...) the speech model writes when you pause, and runs the sentence on. Say \"ellipsis\" when you want them."),
         builtin(BUILTIN_REPEATED, TidyKind::RepeatedWords, DEFAULT_REPEAT_EXCEPTIONS,
             "Keeps one of a word said twice in a row (\"the the\"). The words listed may repeat."),
         builtin_with(BUILTIN_LAYOUT_NEW_LINE, TidyKind::Layout, "new line, next line", "lineBreak",
@@ -82,6 +88,8 @@ pub fn builtin_rules() -> Vec<TidyRule> {
             "Says \"new paragraph\" and a blank line goes in."),
         builtin_with(BUILTIN_LAYOUT_BULLET, TidyKind::Layout, DEFAULT_BULLET, "bullet", NOTE_BULLET),
         builtin_with(BUILTIN_LAYOUT_NUMBERED, TidyKind::Layout, DEFAULT_NUMBERED, "numbered", NOTE_NUMBERED),
+        builtin_with(BUILTIN_SAID_NUMBER, TidyKind::Layout, &NUMBER_WORDS.join(", "), "saidNumber",
+            "Say a number at the start of a sentence, then pause (\"Four. Make it last\"), and it starts a numbered item (4. ). With a comma (\"One, tea. Two, milk\") it needs a run of numbers."),
         builtin_with(BUILTIN_LAYOUT_SUB_BULLET, TidyKind::Layout, "sub bullet, indented bullet", "subBullet",
             "Starts an indented bullet under another."),
         builtin(BUILTIN_PUNCTUATION, TidyKind::Punctuation, DEFAULT_PUNCTUATION,

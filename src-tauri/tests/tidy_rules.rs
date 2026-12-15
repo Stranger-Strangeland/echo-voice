@@ -259,8 +259,8 @@ fn hits_add_the_fired_counts() {
     add_hits(&mut rules, &result.fired);
     add_hits(&mut rules, &[("gone".to_string(), 3), (BUILTIN_FILLERS.to_string(), 1)]);
     assert_eq!(rules[0].hits, 3);
-    assert_eq!(rules[1].hits, 1);
-    assert_eq!(rules[2].hits, 0);
+    assert_eq!(rules.iter().find(|r| r.id == BUILTIN_REPEATED).unwrap().hits, 1);
+    assert_eq!(rules[1].hits, 0);
 }
 
 #[test]

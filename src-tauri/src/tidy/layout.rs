@@ -27,16 +27,20 @@
 //! counts as the word "dot" only straight before "point" (so "example.com" and "notes.txt" are never touched),
 //! and never when "number" follows ("next. Point number 2" is a numbered item, not a bullet).
 //!
+//! Two actions do not listen for a phrase (2026-12-16; see `said.rs`): "saidNumber" starts a
+//! numbered item at a number said on its own ("Four. Make it last"), and "joinPauses" takes out the "..." of a pause.
+//!
 //! Known trade-off of fixed phrases: the phrase is acted on wherever it is said. "Use a bullet point to
 //! mark it" becomes a list item. Switch the rule off, or change its phrases, if that gets in the way.
 
 use regex::{Regex, RegexBuilder};
 
 use crate::tidy::engine::{is_hspace, is_whole, is_word_char, terms_of};
+use crate::tidy::said::{join_pauses, said_numbers, with_capital, NUMBER_WORDS};
 use crate::types::tidy::TidyRule;
 
 /// The actions a layout rule may hold in `replace`, as they are written.
-pub const ACTION_NAMES: [&str; 5] = ["lineBreak", "paragraph", "bullet", "numbered", "subBullet"];
+pub const ACTION_NAMES: [&str; 7] = ["lineBreak", "paragraph", "bullet", "numbered", "subBullet", "saidNumber", "joinPauses"];
 
 /// What a layout phrase does.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -51,6 +55,10 @@ pub enum LayoutAction {
     Numbered,
     /// A new line starting four spaces, then "- ".
     SubBullet,
+    /// A numbered item at a number said on its own; `find` lists the number words.
+    SaidNumber,
+    /// The "..." of a pause goes; `find` lists the marks ("..." and "…").
+    JoinPauses,
 }
 
 impl LayoutAction {
@@ -62,17 +70,19 @@ impl LayoutAction {
             "bullet" => Some(LayoutAction::Bullet),
             "numbered" => Some(LayoutAction::Numbered),
             "subBullet" => Some(LayoutAction::SubBullet),
+            "saidNumber" => Some(LayoutAction::SaidNumber),
+            "joinPauses" => Some(LayoutAction::JoinPauses),
             _ => None,
         }
     }
 
     /// Whether the action starts a list item.
     fn is_item(self) -> bool {
-        matches!(self, LayoutAction::Bullet | LayoutAction::Numbered | LayoutAction::SubBullet)
+        matches!(self, LayoutAction::Bullet | LayoutAction::Numbered | LayoutAction::SubBullet | LayoutAction::SaidNumber)
     }
 }
 
-/// The sentence for a `replace` that is not one of the five actions.
+/// The sentence for a `replace` that is not one of the actions.
 pub fn action_refusal() -> String {
     format!(
         "A layout rule needs one action: {}. Choose it in the Replace box.",
@@ -144,6 +154,9 @@ fn phrase_table(rules: &[&TidyRule]) -> Option<(Regex, Vec<Entry>)> {
     let mut table: Vec<Entry> = Vec::new();
     for (index, rule) in rules.iter().enumerate() {
         let Some(action) = LayoutAction::parse(&rule.replace) else { continue };
+        if matches!(action, LayoutAction::SaidNumber | LayoutAction::JoinPauses) {
+            continue;
+        }
         for term in terms_of(&rule.find) {
             let key = normal(&term);
             // The first rule that holds a phrase keeps it.
@@ -164,12 +177,6 @@ fn phrase_table(rules: &[&TidyRule]) -> Option<(Regex, Vec<Entry>)> {
     let re = RegexBuilder::new(&pattern).case_insensitive(true).build().ok()?;
     Some((re, table))
 }
-
-/// The number words a person may say after a numbered phrase.
-const NUMBER_WORDS: [&str; 20] = [
-    "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen",
-    "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
-];
 
 /// The number said straight after a numbered phrase, in `rest` (the text after the phrase): a word from
 /// "one" to "twenty" or up to four digits, after a space, with the comma or the full stops Whisper put after
@@ -319,7 +326,8 @@ fn put_action(out: &mut String, action: LayoutAction, spoken: Option<u64>) {
         LayoutAction::LineBreak | LayoutAction::Paragraph => {}
         LayoutAction::Bullet => out.push_str("- "),
         LayoutAction::SubBullet => out.push_str("    - "),
-        LayoutAction::Numbered => {
+        LayoutAction::JoinPauses => {}
+        LayoutAction::Numbered | LayoutAction::SaidNumber => {
             // The number that was said, else it counts on from the line straight above when that is a
             // numbered item; any other line, or a blank line between, starts again at 1.
             let number = if let Some(said) = spoken {
@@ -375,26 +383,65 @@ fn clean_piece(piece: &str, after_phrase: bool, break_follows: bool, in_item: bo
 /// phrase comes back as it was.
 pub fn apply_layout_block(text: &str, rules: &[&TidyRule]) -> (String, Vec<u64>) {
     let mut counts = vec![0u64; rules.len()];
-    let Some((re, table)) = phrase_table(rules) else { return (text.to_string(), counts) };
-    let hits = find_hits(text, &re, &table);
-    if hits.is_empty() {
-        return (text.to_string(), counts);
+    // The dots of pauses go first, so the phrases and numbers after them are seen in running text.
+    let mut joined = text.to_string();
+    for (index, rule) in rules.iter().enumerate() {
+        if LayoutAction::parse(&rule.replace) == Some(LayoutAction::JoinPauses) {
+            let (next, count) = join_pauses(&joined, &terms_of(&rule.find));
+            joined = next;
+            counts[index] = count;
+        }
     }
+    let text = joined.as_str();
+    let mut hits = match phrase_table(rules) {
+        Some((re, table)) => find_hits(text, &re, &table),
+        None => Vec::new(),
+    };
+    for (index, rule) in rules.iter().enumerate() {
+        if LayoutAction::parse(&rule.replace) == Some(LayoutAction::SaidNumber) {
+            for said in said_numbers(text, &terms_of(&rule.find)) {
+                // A number that belongs to a phrase ("point number 2") is the phrase's.
+                if hits.iter().all(|h| said.end <= h.start || said.start >= h.end) {
+                    hits.push(Hit { start: said.start, end: said.end, action: LayoutAction::SaidNumber, rule: index, number: Some(said.value) });
+                }
+            }
+        }
+    }
+    if hits.is_empty() {
+        return (joined, counts);
+    }
+    hits.sort_by_key(|h| h.start);
     let mut out = String::with_capacity(text.len() + 16);
     let mut from = 0;
-    let mut in_item = false;
-    let mut after_phrase = false;
+    let mut previous: Option<&Hit> = None;
     for hit in &hits {
-        let piece = clean_piece(&text[from..hit.start], after_phrase, true, in_item, hit.action.is_item());
-        out.push_str(&piece);
+        out.push_str(&piece_between(text, from, hit.start, previous, Some(hit.action)));
         put_action(&mut out, hit.action, hit.number);
         counts[hit.rule] += 1;
-        in_item = hit.action.is_item();
-        after_phrase = true;
+        previous = Some(hit);
         from = hit.end;
     }
-    out.push_str(&clean_piece(&text[from..], after_phrase, false, in_item, false));
+    out.push_str(&piece_between(text, from, text.len(), previous, None));
     (tidy_lines(&out), counts)
+}
+
+/// The text from `from` to `to`, between two matches (or the last match and the end), cleaned.
+fn piece_between(text: &str, from: usize, to: usize, previous: Option<&Hit>, next: Option<LayoutAction>) -> String {
+    let in_item = previous.is_some_and(|h| h.action.is_item());
+    let raw = &text[from..to];
+    let piece = clean_piece(raw, previous.is_some(), next.is_some(), in_item, next.is_some_and(LayoutAction::is_item));
+    let Some(hit) = previous.filter(|h| h.action == LayoutAction::SaidNumber) else { return piece };
+    // An item of several sentences keeps its last full stop; one short item loses it, as bullets do.
+    let mut piece = piece;
+    let several = piece.contains(". ") || piece.contains("? ") || piece.contains("! ");
+    if several && raw.trim_end().ends_with('.') && !piece.ends_with('.') {
+        piece.push('.');
+    }
+    // The number had the capital of the sentence; the first word takes it over.
+    if text[hit.start..].starts_with(char::is_uppercase) {
+        piece = with_capital(&piece);
+    }
+    piece
 }
 
 /// Spaces trimmed at the end of each line (a line that is only a marker keeps its space), and no more than
