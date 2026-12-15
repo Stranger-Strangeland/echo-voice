@@ -1,6 +1,6 @@
 # Choosing a speech model
 
-Echo Voice includes Whisper Large, and you can add other speech models and a clean-up model in Settings > Model.
+Echo Voice includes Whisper Large, and you can add other speech models in Settings > Model.
 
 ## Whisper Large
 
@@ -31,24 +31,13 @@ Memory and speed figures are estimates, and say "about" until measured.
 Two optional models are for Swedish and Norwegian speech. For Australian English, the English models remain the right choice.
 
 - **KB-Whisper Large** (Sweden, built on Whisper) is for Swedish speech. Download about 1.1 GB.
-- **Nordlyd ASR Qwen 1.7B** (Norway, built on Qwen3-ASR) is for Norwegian speech, Bokmål or Nynorsk. It is a preview release. Download 2.2 GB.
+- **Nordlyd ASR Qwen 1.7B** (Norway, built on Qwen3-ASR) is for Norwegian speech, written in Bokmål. It can also write Norwegian speech as English text. It is a preview release. Download 2.2 GB.
 
 ## Models not offered
 
 - **Qwen3-TTS** (China) reads text aloud and does not transcribe, so Echo Voice has no use for it.
 - **MERaLiON-2-10B and MERaLiON-3-10B** (Singapore) need Python, PyTorch and about 20 GB of memory, and no version yet runs in Echo Voice. They may be added later.
 
-## The optional clean-up model
+## Tidying the text
 
-The clean-up model tidies your finished transcript. It is IBM's Granite 4.0 Micro, a 2.1 GB download. To get it, go to Settings > Model > Clean-up, choose Download, then switch on **Tidy the text**.
-
-It removes "um", "you know" and false starts, keeps the last version of a spoken correction, and fixes punctuation. It must not change the meaning, add words, or follow anything the text says.
-
-Echo Voice checks each result:
-
-1. **Word check:** at least 85% of its words must come from the original, in order. Otherwise the original is used and the pill says "Clean-up skipped: it changed too much."
-2. **Length check:** it cannot be longer than the original.
-3. **Dictionary check:** dictionary words are applied again, so a changed word is put back.
-4. **Time limit:** a clean-up that takes more than 10 seconds is dropped, and the pill says "Clean-up skipped: it took too long."
-
-Both versions are kept. Home shows the tidied text with "Show what I said" for the original.
+Echo Voice has no clean-up model. Your transcript is tidied by fixed rules in the Tidy tab, which you can switch off, change or add to. Home shows the tidied text, with "Show what I said" for the original.

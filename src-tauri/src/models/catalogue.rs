@@ -56,8 +56,8 @@ pub fn catalogue() -> Vec<ModelInfo> {
             role: ModelRole::Speech,
             made_in: "Canada (Cohere)".to_string(),
             parameters: "2 billion".to_string(),
-            download_bytes: 1_251_917_792,
-            disk_bytes: 1_251_917_792,
+            download_bytes: 1_404_711_296,
+            disk_bytes: 1_404_711_296,
             memory_bytes: 3_000_000_000,
             good_for: "The most accurate on Australian voices. Best on a newer computer with 8 GB of memory or more".to_string(),
             speed: "A little slower than Whisper Large".to_string(),
@@ -70,8 +70,9 @@ pub fn catalogue() -> Vec<ModelInfo> {
             preview: false,
             bundled: false,
             measured: false,
-            // Address, size and sum checked against Hugging Face, 2026-12-12.
-            files: vec![model_file("cohere-transcribe-2-q4_k.gguf", "https://huggingface.co/cstr/cohere-transcribe-2.0-GGUF/resolve/main/cohere-transcribe-2-q4_k.gguf", 1_251_917_792, "1d20179c4e6a1025b88be8b688e0fd3889064d81e78ba035c5dc9d1e1a722960")],
+            // Address, size and sum checked against Hugging Face, 2026-12-15. transcribe.cpp's own conversion: the
+            // earlier file (cstr/cohere-transcribe-2.0-GGUF) was made for another engine and does not load here.
+            files: vec![model_file("cohere-transcribe-2.0-Q4_K_M.gguf", "https://huggingface.co/handy-computer/cohere-transcribe-2.0-gguf/resolve/main/cohere-transcribe-2.0-Q4_K_M.gguf", 1_404_711_296, "27ce7f9d9a69bf00353e8d69a17a4a79f070fad993a3e836ab76514589da8890")],
         },
         ModelInfo {
             id: "parakeet-tdt-0.6b-v3".to_string(),
@@ -152,12 +153,13 @@ pub fn catalogue() -> Vec<ModelInfo> {
             download_bytes: 2_185_030_880,
             disk_bytes: 2_185_030_880,
             memory_bytes: 3_500_000_000,
-            good_for: "Norwegian speech, Bokmål or Nynorsk; can also turn Norwegian speech into English text. A preview release".to_string(),
+            good_for: "Norwegian speech in Bokmål; can also turn Norwegian speech into English text. A preview release".to_string(),
             speed: "About as fast as Cohere Transcribe 2".to_string(),
             au_wer_percent: None,
             licence: "Apache 2.0".to_string(),
             language: "Norwegian".to_string(),
-            languages: vec!["nb".to_string(), "nn".to_string(), "nb-en".to_string()],
+            // Nynorsk is left out: transcribe.cpp 0.6 has no language code that asks Qwen3-ASR for it.
+            languages: vec!["nb".to_string(), "nb-en".to_string()],
             streams: false,
             hint: HintKind::None,
             preview: true,

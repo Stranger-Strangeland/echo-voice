@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright 2026 Ridgelines Research
 // src-tauri/src/engine/hint.rs
-//! Builds the dictionary hint and model language prefix passed to a speech engine before transcription.
+//! Builds the dictionary hint and model language passed to a speech engine before transcription.
 
 use crate::engine::engine::HintInput;
 use crate::types::dictionary::DictEntry;
@@ -13,8 +13,8 @@ pub const PROMPT_MAX_CHARS: usize = 600;
 /// The maximum number of dictionary words in a vocabulary hint.
 pub const VOCABULARY_MAX: usize = 100;
 
-/// Builds a prompt or vocabulary from dictionary words, most used first, and attaches the prefix.
-pub fn build_hint(entries: &[DictEntry], hint: HintKind, prefix: Option<String>) -> HintInput {
+/// Builds a prompt or vocabulary from dictionary words, most used first, and attaches the language.
+pub fn build_hint(entries: &[DictEntry], hint: HintKind, language: Option<String>) -> HintInput {
     let mut ordered: Vec<&DictEntry> = entries.iter().collect();
     ordered.sort_by(|a, b| {
         b.uses
@@ -26,7 +26,7 @@ pub fn build_hint(entries: &[DictEntry], hint: HintKind, prefix: Option<String>)
     let mut result = HintInput {
         prompt: None,
         vocabulary: Vec::new(),
-        prefix,
+        language,
     };
 
     match hint {
@@ -67,17 +67,15 @@ pub fn build_hint(entries: &[DictEntry], hint: HintKind, prefix: Option<String>)
     result
 }
 
-/// Returns Nordlyd's transcript prefix for its language, defaulting to Norwegian Bokmal.
-pub fn prefix_for(model_id: &str, language: Option<&str>) -> Option<String> {
+/// Returns the language code Nordlyd should write in, or None to let it choose (Bokmål).
+pub fn language_for(model_id: &str, choice: Option<&str>) -> Option<String> {
     if model_id != "nordlyd-asr-qwen-1.7b" {
         return None;
     }
-    let prefix = match language.unwrap_or("nb") {
-        "nb" => "language Norwegian",
-        "nn" => "language Norwegian Nynorsk",
-        "nb-en" => "language English",
-        // Design note: the design gives prefixes only for nb, nn and nb-en; an unknown choice uses nb.
-        _ => "language Norwegian",
-    };
-    Some(prefix.to_string())
+    // transcribe.cpp 0.6 can ask Qwen3-ASR for English but has no code for Bokmål or Nynorsk, so
+    // Bokmål is left to the model, which writes Norwegian unasked.
+    match choice {
+        Some("nb-en") => Some("en".to_string()),
+        _ => None,
+    }
 }

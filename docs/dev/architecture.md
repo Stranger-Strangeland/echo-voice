@@ -30,7 +30,7 @@ Pure logic stays apart from input and output, so the tests need no microphone, m
 1. **Start.** The hotkey, tray, window button or `echo-voice toggle` starts listening. The microphone opens and the pill shows.
 2. **Audio loop.** This runs on its own thread, which owns the capture. Audio is made mono, resampled to 16 kHz and cut into 30 ms frames. A pause detector and a cutter turn speech into pieces, and the engine worker transcribes them in order.
 3. **Stop.** The person stops it, or the time limit does. The last piece is flushed and the worker finishes.
-4. **Finishing.** The texts are joined, then the dictionary, spelling and the optional clean-up model are applied. The transcript is written to disk.
+4. **Finishing.** The texts are joined, then the dictionary, spelling and the tidy rules are applied, and the dictionary once more after tidying. The transcript is written to disk.
 5. **Hand-over.** The text is pasted into an editable field when the focus allows. Otherwise the toast appears, with Copy, Show and Discard.
 
 Audio is held in memory and then dropped. It is never written to disk.

@@ -9,7 +9,7 @@ use tauri::{AppHandle, Manager};
 
 use crate::app::background::start_background;
 use crate::app::events::set_phase;
-use crate::app::recorder::ensure_engine;
+use crate::app::recorder::load_in_background;
 use crate::app::settings_flow::recompute;
 use crate::app::state::{in_force, lock, new_state, AppState};
 use crate::app::tray::build_tray;
@@ -72,13 +72,7 @@ pub fn setup(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     recompute(&handle);
     start_background(handle.clone());
 
-    let engine_state = Arc::clone(&state);
-    let engine_handle = handle.clone();
-    std::thread::spawn(move || {
-        if let Err(message) = ensure_engine(&engine_state) {
-            set_phase(&engine_handle, Phase::NeedsAttention, Some(message));
-        }
-    });
+    load_in_background(&handle);
 
     #[cfg(target_os = "macos")]
     {

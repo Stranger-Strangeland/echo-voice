@@ -49,7 +49,6 @@ function line(label: string, text: string): HTMLElement {
 /** The words shown for a language choice code. */
 function languageLabel(code: string): string {
   if (code === 'nb') return 'Bokmål';
-  if (code === 'nn') return 'Nynorsk';
   if (code === 'nb-en') return 'Norwegian speech to English text';
   return code;
 }

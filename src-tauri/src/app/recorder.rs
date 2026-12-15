@@ -11,7 +11,7 @@ use crate::audio::level::meter_level;
 use crate::audio::resample::Resampler;
 use crate::dictionary::entries::merged_entries;
 use crate::engine::engine::SpeechEngine;
-use crate::engine::hint::{build_hint, prefix_for};
+use crate::engine::hint::{build_hint, language_for};
 use crate::engine::join::{join_pieces, live_tail};
 use crate::engine::loader::{load_engine, LoadedEngine};
 use crate::engine::worker::{start_worker, WorkerEvent};
@@ -23,6 +23,7 @@ use crate::util::time::now_ms;
 use crate::vad::detector::FRAME_SAMPLES;
 use crate::vad::pieces::PieceCutter;
 use crate::vad::silero::best_detector;
+use std::sync::atomic::Ordering;
 use std::sync::mpsc::{self, RecvTimeoutError};
 use std::sync::Arc;
 use std::time::Duration;
@@ -50,6 +51,29 @@ pub fn ensure_engine(state: &Arc<AppState>) -> Result<(), String> {
     if !is_installed(&places, &info) { return Err(NO_MODEL.to_string()); }
     *lock(&state.engine) = Some(load_engine(&places, &info)?);
     Ok(())
+}
+/// Loads the speech model in force on its own thread. A model that will not load needs attention
+/// and says why; one that loads clears a needs-attention left by an earlier model.
+pub fn load_in_background(app: &AppHandle) {
+    let app = app.clone();
+    std::thread::spawn(move || {
+        let state = app.state::<Arc<AppState>>().inner().clone();
+        let result = ensure_engine(&state);
+        let phase = *lock(&state.phase);
+        if phase != Phase::Ready && phase != Phase::NeedsAttention { return; }
+        match result {
+            Ok(()) => {
+                if state.model_problem.swap(false, Ordering::SeqCst) && phase == Phase::NeedsAttention {
+                    set_phase(&app, Phase::Ready, None);
+                }
+            }
+            Err(message) => {
+                state.model_problem.store(true, Ordering::SeqCst);
+                emit_notice(&app, NoticeKind::Problem, &message, None);
+                set_phase(&app, Phase::NeedsAttention, Some(message));
+            }
+        }
+    });
 }
 enum LoopEnd { Stop, Cancel }
 fn restore_engine(state: &Arc<AppState>, model_id: String, engine: Box<dyn SpeechEngine>) {
@@ -85,6 +109,7 @@ pub fn start_recording(app: &AppHandle) -> Result<(), String> {
         emit_notice(app, NoticeKind::Problem, &message, None);
         message
     })?;
+    state.model_problem.store(false, Ordering::SeqCst);
     let info = find_model(&settings.model_id).ok_or_else(|| NO_MODEL.to_string())?;
     let loaded = lock(&state.engine).take().ok_or_else(|| NO_MODEL.to_string())?;
     set_phase(app, Phase::Listening, None);
@@ -112,7 +137,7 @@ pub fn start_recording(app: &AppHandle) -> Result<(), String> {
             merged_entries(&dictionary, &organisation)
         };
         let hint = build_hint(&entries, info.hint,
-            prefix_for(&model_id, settings.model_language.as_deref()));
+            language_for(&model_id, settings.model_language.as_deref()));
         let (event_tx, event_rx) = mpsc::channel();
         let worker = start_worker(engine, hint, event_tx);
         let streaming = info.streams;
@@ -233,12 +258,13 @@ pub fn cancel_recording(app: &AppHandle) {
         let _ = handle.commands.send(RecorderCmd::Cancel);
     };
 }
-/// Starts from Ready, stops from Listening, and does nothing while Working.
+/// Starts from Ready or NeedsAttention, stops from Listening, and does nothing while Working.
 pub fn toggle(app: &AppHandle) {
     let state = app.state::<Arc<AppState>>();
     let phase = *lock(&state.phase);
     match phase {
-        Phase::Ready => { let _ = start_recording(app); }
+        // A start from NeedsAttention tries again, and says why if it still cannot.
+        Phase::Ready | Phase::NeedsAttention => { let _ = start_recording(app); }
         Phase::Listening => stop_recording(app),
         _ => {}
     }

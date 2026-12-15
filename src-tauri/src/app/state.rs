@@ -86,6 +86,8 @@ pub struct AppState {
     /// 2026-12-13 (maintainer): set by the hotkey that is about to start a recording, true for the
     /// "Type it out" key. `start_recording` takes it, so the recording hands over by typing.
     pub type_out_request: AtomicBool,
+    /// True while the needs-attention sentence is about a speech model that would not load.
+    pub model_problem: AtomicBool,
 }
 
 /// Makes the app state: everything empty or default, the settings in force worked out, phase Ready.
@@ -133,6 +135,7 @@ pub fn new_state(
         done_signal: Condvar::new(),
         seq: AtomicU32::new(0),
         type_out_request: AtomicBool::new(false),
+        model_problem: AtomicBool::new(false),
     }
 }
 

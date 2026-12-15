@@ -19,7 +19,7 @@ Settings lists your microphones. The default follows the system's default. The r
 
 ## Model
 
-The model cards, and the optional clean-up model with its Tidy the text switch. See the page on choosing a speech model.
+The model cards. See the page on choosing a speech model. Tidying has its own tab, Tidy, not a section here.
 
 ## Output
 

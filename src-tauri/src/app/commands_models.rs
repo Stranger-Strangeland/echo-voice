@@ -11,7 +11,7 @@ use tauri::{AppHandle, Manager};
 use tauri_plugin_dialog::DialogExt;
 
 use crate::app::events::{emit_download, emit_notice};
-use crate::app::recorder::ensure_engine;
+use crate::app::recorder::load_in_background;
 use crate::app::settings_flow::{recompute, save_person_settings};
 use crate::app::state::{self, AppState};
 use crate::models::cards::{build_cards, models_view};
@@ -204,8 +204,6 @@ pub fn use_model(app: AppHandle, id: String, language: Option<String>) -> Result
     new.model_language = language;
     let effective = save_person_settings(&app, new)?;
     // CHOICE: the engine is loaded in the background, as at start.
-    thread::spawn(move || {
-        let _ = ensure_engine(&state);
-    });
+    load_in_background(&app);
     Ok(effective)
 }

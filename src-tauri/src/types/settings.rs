@@ -75,7 +75,7 @@ pub struct Settings {
     pub max_recording_minutes: u32,
     /// The speech model's identifier.
     pub model_id: String,
-    /// For a model with a language choice (Nordlyd): "nb", "nn" or "nb-en". None uses the model's first choice.
+    /// For a model with a language choice (Nordlyd): "nb" or "nb-en". None uses the model's first choice.
     pub model_language: Option<String>,
     /// Whether the tidy rules (`tidy/`) tidy the text after the speech model. Replaces the clean-up
     /// model's `cleanupOn` (2026-12-14, maintainer); an old settings file's `cleanupOn`, `cleanupKeepPercent` and

@@ -10,8 +10,8 @@ pub struct HintInput {
     pub prompt: Option<String>,
     /// Dictionary words for engines that accept a restricted vocabulary.
     pub vocabulary: Vec<String>,
-    /// Language or transcript prefix for engines that support one.
-    pub prefix: Option<String>,
+    /// The language code the model should write in, when it is not left to the model.
+    pub language: Option<String>,
 }
 
 /// A speech recognition runtime that can transcribe pieces or a live stream.

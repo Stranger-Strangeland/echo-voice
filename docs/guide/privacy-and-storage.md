@@ -6,7 +6,7 @@ Echo Voice keeps your transcripts on your own computer for a time you choose, ne
 
 | Kept | How long |
 |---|---|
-| Transcripts: one text file each, plus a second file with the tidied text when the clean-up model is on | The retention time you set. A discarded transcript is deleted at once |
+| Transcripts: one text file each, plus a second file with the tidied text when tidying is on | The retention time you set. A discarded transcript is deleted at once |
 | Your dictionary | Until you delete entries |
 | Correction pairs not yet learned | The retention time, and never longer than 30 days |
 | Your settings | Always |

@@ -162,7 +162,7 @@ impl SpeechEngine for Recording {
 fn run_script(script: Vec<&'static str>, prompt: Option<&str>) -> Vec<HintInput> {
     let seen = Arc::new(Mutex::new(Vec::new()));
     let engine = Recording { script: script.clone(), seen: Arc::clone(&seen) };
-    let hint = HintInput { prompt: prompt.map(str::to_string), vocabulary: vec!["V".to_string()], prefix: Some("P".to_string()) };
+    let hint = HintInput { prompt: prompt.map(str::to_string), vocabulary: vec!["V".to_string()], language: Some("P".to_string()) };
     let (events, _inbox) = channel();
     let worker = start_worker(Box::new(engine), hint, events);
     for index in 0..script.len() {
@@ -184,7 +184,7 @@ fn piece_two_gets_piece_one_as_context_after_the_hint() {
     assert_eq!(seen[1].prompt.as_deref(), Some("Whisper, Nev. a lot of times I can't"));
     // The rest of the hint is untouched.
     assert_eq!(seen[1].vocabulary, vec!["V".to_string()]);
-    assert_eq!(seen[1].prefix.as_deref(), Some("P"));
+    assert_eq!(seen[1].language.as_deref(), Some("P"));
 }
 
 #[test]

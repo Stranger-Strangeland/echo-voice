@@ -4,7 +4,7 @@ This page is for IT staff: installing Echo Voice, fixing its settings, adding mo
 
 ## Installing
 
-The installers are `.msi` (for IT) and `.exe` on Windows 11 and Windows 10 22H2, `.dmg` on macOS 13 and later, and `.AppImage`, `.deb` and `.rpm` on Linux. Each carries Whisper Large, so it is about 600 MB.
+The installers are `.msi` (for IT) and `.exe` on Windows 11 and Windows 10 22H2, `.dmg` on macOS 13 and later, and `.AppImage`, `.deb` and `.rpm` on Linux. Each carries Whisper Large, so it is about 500 MB. So far only the macOS installer is published, for Apple silicon; there is no Intel build. The Windows and Linux installers will follow once Echo Voice has been tested there.
 
 On Windows, a silent install is:
 
@@ -48,7 +48,7 @@ The templates in this folder are `windows/echo-voice.admx` with `windows/en-US/e
 
 ## Pre-installing models
 
-Set `model_folder` and put each model's files at `<model_folder>/<id>/<file>`. For example, Whisper Large is `whisper-large-v3-turbo/ggml-large-v3-turbo-q5_0.bin`. The app also finds a file placed directly at `<model_folder>/<file>`. It never offers a download for a model it finds there. Whisper Large already ships with the app, so a new install works with no download at all.
+Set `model_folder` and put each model's files at `<model_folder>/<id>/<file>`. For example, Whisper Large is `whisper-large-v3-turbo/whisper-large-v3-turbo-Q4_K_M.gguf`. The app also finds a file placed directly at `<model_folder>/<file>`. It never offers a download for a model it finds there. Whisper Large already ships with the app, so a new install works with no download at all.
 
 ## An organisation word list
 

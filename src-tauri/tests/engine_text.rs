@@ -3,7 +3,7 @@
 // src-tauri/tests/engine_text.rs
 // Tests the speech engine's silence list, piece joining, live tail and hint building.
 
-use echo_voice_lib::engine::hint::{build_hint, prefix_for, PROMPT_MAX_CHARS, VOCABULARY_MAX};
+use echo_voice_lib::engine::hint::{build_hint, language_for, PROMPT_MAX_CHARS, VOCABULARY_MAX};
 use echo_voice_lib::engine::join::{is_silence_text, join_pieces, live_tail, SILENCE_TEXTS};
 use echo_voice_lib::types::dictionary::{DictEntry, EntrySource};
 use echo_voice_lib::types::models::HintKind;
@@ -113,11 +113,10 @@ fn build_hint_vocabulary_is_capped_at_one_hundred() {
 }
 
 #[test]
-fn prefix_for_only_nordlyd_has_a_prefix() {
-    assert_eq!(prefix_for("whisper-large-v3-turbo", None), None);
-
-    let no_choice = prefix_for("nordlyd-asr-qwen-1.7b", None);
-    let nb = prefix_for("nordlyd-asr-qwen-1.7b", Some("nb"));
-    assert!(no_choice.is_some());
-    assert_eq!(no_choice, nb);
+fn language_for_only_asks_nordlyd_for_english() {
+    assert_eq!(language_for("whisper-large-v3-turbo", Some("nb-en")), None);
+    // Bokmål is left to the model: transcribe.cpp 0.6 has no code that asks Qwen3-ASR for it.
+    assert_eq!(language_for("nordlyd-asr-qwen-1.7b", None), None);
+    assert_eq!(language_for("nordlyd-asr-qwen-1.7b", Some("nb")), None);
+    assert_eq!(language_for("nordlyd-asr-qwen-1.7b", Some("nb-en")), Some("en".to_string()));
 }

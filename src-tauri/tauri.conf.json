@@ -1,6 +1,6 @@
 {
   "productName": "Echo Voice",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "identifier": "au.ridgelines.echo-voice",
   "build": {
     "beforeDevCommand": "npm run dev",

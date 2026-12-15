@@ -56,9 +56,8 @@ fn run_options(model: &Model, hint: &HintInput) -> RunOptions {
     if model.supports(Feature::Vocabulary) {
         options.vocabulary = hint.vocabulary.clone();
     }
-    if model.supports(Feature::TranscriptPrefix) {
-        options.prefix = hint.prefix.clone();
-    }
+    // transcribe.cpp checks the code against the model's own language list and refuses one it lacks.
+    options.language = hint.language.clone();
     options
 }
 
